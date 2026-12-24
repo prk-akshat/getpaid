@@ -4,7 +4,9 @@
 
 A proposed section of the Razorpay app that helps a small wholesaler get late dues in without losing the customer.
 
-**[Open the prototype](https://prk-akshat.github.io/getpaid/)** · [AI build log](AI_BUILD_LOG.md) · [How it works](ARCHITECTURE.md)
+**[Open the prototype](https://getpaid-demo.vercel.app)** · [AI build log](AI_BUILD_LOG.md) · [How it works](ARCHITECTURE.md)
+
+The same prototype also opens [on GitHub Pages](https://prk-akshat.github.io/getpaid/).
 
 By Akshat Pareek, IIM Bangalore. Track 2. This is a student concept, not a Razorpay product. Every shop, person and amount is invented. Razorpay's name and logo belong to Razorpay.
 
@@ -23,7 +25,7 @@ The green dot shows where to tap. **Play the story** taps through it for you in 
 
 | Where | What |
 |---|---|
-| [`AI_BUILD_LOG.md`](AI_BUILD_LOG.md) | AI tools, prompts, what I rejected, who did what, limits |
+| [`AI_BUILD_LOG.md`](AI_BUILD_LOG.md) | How I went from problem to pilot plan: AI tools, prompts, skills, what I rejected, who did what, limits |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | What AI does, what rules do, what the owner approves |
 | `index.html` | The prototype in one file. It also works offline |
 | [`app/`](app) | Its source, in React and TypeScript, with tests |

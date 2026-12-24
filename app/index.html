@@ -11,7 +11,38 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript><p style="font:17px/1.5 system-ui;max-width:32em;margin:15vh auto;padding:0 24px">This preview can’t run the prototype. Download the file, then open it in Chrome.</p></noscript>
+    <noscript>
+      <style>
+        #root { display: none }
+        .words { max-width: 40em; margin: 0 auto; padding: 56px 24px; font: 17px/1.55 Inter, system-ui, sans-serif }
+        .words h1 { margin-bottom: 14px; font-size: 34px; line-height: 1.2 }
+        .words p, .words li { margin-bottom: 14px }
+        .words ol { padding-left: 26px; list-style: decimal }
+      </style>
+      <main class="words">
+        <h1>GetPaid</h1>
+        <p>A proposed section of the Razorpay app that helps a small wholesaler get late dues in without losing the customer. Student concept by Akshat Pareek, IIM Bangalore. Sample data, not a Razorpay product.</p>
+        <p>This is an app you tap through, and it needs JavaScript. If this preview can’t run it, download the file and open it in Chrome. Here is the same story in words.</p>
+        <p>Malwa Kirana Wholesale in Indore sells to 80 shops on credit. It is Monday, 11 January. 14 shops are late by ₹1,55,000 in all, and the van leaves at 10:30.</p>
+        <ol>
+          <li><b>Before.</b> Dinesh owes ₹12,000. The owner has known him for years. How do you ask? Dues sit in a khata and in memory, so asking gets put off.</li>
+          <li><b>17 December, the khata goes in.</b> The owner photographs a page. AI reads five shops and asks about one unclear figure: ₹7,200 or ₹1,200?</li>
+          <li><b>8:40, one card on Home.</b> GetPaid sits inside the Razorpay app and says that six shops need the owner today.</li>
+          <li><b>8:40, today’s list.</b> Three to remind, two to call, one to decide. Eight smaller dues wait for Saturday.</li>
+          <li><b>8:40, read before it goes.</b> AI writes each reminder in the owner’s tone. The owner can edit it or leave a shop out.</li>
+          <li><b>8:41, the owner sends.</b> WhatsApp opens each chat with the text ready. The owner presses send.</li>
+          <li><b>8:50, Dinesh wants to talk.</b> He gives no date. His reminders pause, and his dues are on screen for the call.</li>
+          <li><b>8:55, the call becomes a promise.</b> The call is not recorded. The owner says what was agreed, AI hears ₹12,000 by Friday, and the owner confirms it.</li>
+          <li><b>9:10, he orders again.</b> The order is ₹27,000. A fixed ₹40,000 limit would ship it all. GetPaid suggests collecting ₹6,000 now and shipping his usual ₹9,000 once it is in. The owner approves.</li>
+          <li><b>9:14, wait or stop.</b> Nothing ships until the money is in, and one button stops the plan.</li>
+          <li><b>9:41, money in, goods out.</b> Dinesh pays. The thank-you and the loading slip go out by themselves. He owes ₹15,000, not ₹39,000.</li>
+          <li><b>10:30, where all six stand.</b> ₹16,200 is in and ₹13,000 has a date. GetPaid suggests calling Dinesh first next time.</li>
+        </ol>
+        <p>Two hard moments have their own screens: AI isn’t sure what a reply means, and the money doesn’t come. The Insights tab answers four questions: how long the money has been stuck, when it will come in, which shops are getting slower, and what gets them to pay.</p>
+        <p>The screens, the sums and the plan’s rules work. The replies and what AI reads in them follow a fixed script, and WhatsApp, calls and payments are simulated.</p>
+        <p><a href="https://github.com/prk-akshat/getpaid">Source and tests</a> · <a href="https://github.com/prk-akshat/getpaid/blob/main/AI_BUILD_LOG.md">AI build log</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
