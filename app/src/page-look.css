@@ -1,0 +1,184 @@
+@font-face{font-family:"TASA Orbiter Display";font-weight:500;font-style:normal;font-display:swap;src:url('./fonts/TASAOrbiterDisplay-500.woff2')format("woff2")}
+@font-face{font-family:"TASA Orbiter Display";font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/TASAOrbiterDisplay-400.woff2')format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/InterTight-400.woff2')format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:500;font-style:normal;font-display:swap;src:url('./fonts/InterTight-500.woff2')format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-style:normal;font-display:swap;src:url('./fonts/InterTight-600.woff2')format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/GeistMono-400.woff2')format("woff2")}
+/* The page around the phone, in the same look as the deck, the note and the video.
+   Nothing inside the phone (.glass) changes, except the "where to tap" cue, which is now mint. */
+.glass [data-hinted]:after{border-color:#3fd48a;background:radial-gradient(circle at calc(100% - 13px) calc(100% - 11px),#73e3a0 0 8px,#73e3a000 8.6px)}
+.glass .mic[data-hinted]:after,.glass .hang[data-hinted]:after,.glass .wa-send[data-hinted]:after{background:none}
+.touch{background:#73e3a0b3;border-color:#73e3a0}
+.say{font-family:"TASA Orbiter Display","Inter Tight","Inter Variable",sans-serif;font-weight:500;letter-spacing:-.034em;line-height:1.1;text-wrap:balance;color:var(--g)}
+.say b{display:block;font-weight:500;text-wrap:balance;color:var(--b)}
+
+@media (width>=720px){
+.stage{
+  --sh:clamp(44px,6.3vh,62px);--w:46vw;--px:clamp(26px,4.1vw,80px);
+  --pb:#fff;--g:#a0a0a0;--b:#151515;--t:#5a5a5a;--m:#305eff;--l:#d0d0d0;--btn:#305eff;--btnt:#fff;--ctl:#305eff;--knob:#fff;
+  --flood:radial-gradient(46vw 62vh at 66vw 0%,#5b86ff 0,#5b86ff00 100%),linear-gradient(#ffffff17 1px,#fff0 1px) 0 0/54px 54px,linear-gradient(90deg,#ffffff17 1px,#fff0 1px) 0 0/54px 54px,#1141f5;
+  grid-template-columns:var(--w) minmax(0,1fr) clamp(190px,17.6vw,330px);grid-template-rows:minmax(0,1fr);
+  gap:0;align-items:stretch;justify-content:stretch;height:100vh;padding:var(--sh) var(--px) 0 0;
+  background:linear-gradient(90deg,var(--pb) var(--w),#fff0 0),var(--flood);
+  font-family:"Inter Tight","Inter Variable",sans-serif;letter-spacing:-.012em}
+.stage:has(.journey button:nth-child(2)[aria-current]){
+  --pb:#1141f5;--g:#8faaff;--b:#fff;--t:#dbe3ff;--m:#c4d2ff;--l:#6f90ff;--btn:#fff;--btnt:#1141f5;--ctl:#fff;--knob:#1141f5;
+  --flood:radial-gradient(30vw 44vh at 46vw 54%,#1141f5 0,#1141f500 100%),radial-gradient(30vw 44vh at 100% 54%,#1141f5 0,#1141f500 100%),linear-gradient(#ffffff0d 1px,#fff0 1px) 0 0/18px 18px,linear-gradient(90deg,#ffffff0d 1px,#fff0 1px) 0 0/18px 18px,#1f1f1f}
+.stage:has(.journey button:nth-child(3)[aria-current]){
+  --pb:#151515;--g:#7f7f7f;--b:#fff;--t:#b4b4b4;--m:#9a9a9a;--l:#3a3a3a;
+  --flood:linear-gradient(#111 42%,#1141f5 100%)}
+
+/* the black strip: name, then the four stages as they fill up */
+.stage:before{content:"";position:fixed;inset:0 0 auto;height:var(--sh);background:#151515;border-bottom:1px solid #3a3a3a;z-index:5}
+.stage .rail h1{position:fixed;z-index:6;left:var(--px);top:0;height:var(--sh);display:flex;align-items:center;font:500 clamp(15px,1.2vw,23px)/1 "TASA Orbiter Display","Inter Tight",sans-serif;letter-spacing:-.026em;color:#fff}
+.stage .rail h1:after{content:"/TRACK 02";color:#9a9a9a}
+.stage .journey{position:fixed;z-index:6;top:0;right:0;left:calc(var(--px) + clamp(136px,13.5vw,270px));height:var(--sh);gap:0;counter-reset:j}
+.stage .journey button{counter-increment:j;position:relative;height:100%;min-height:0;padding:0;border-left:1px solid #3a3a3a;border-radius:0;display:grid;place-items:center;overflow:hidden}
+.stage .journey b,.stage .steps .now>button,.stage .steps time,.stage .because b,.stage .whatif b,.stage .side h2,.stage .log time,.stage .concept{font-family:"Geist Mono",ui-monospace,monospace;font-weight:400;letter-spacing:0;text-transform:uppercase}
+.stage .journey b,.stage .journey [aria-current] b{position:relative;z-index:1;margin:0;font-size:clamp(11px,.88vw,17px);line-height:1;color:#fff}
+.stage .journey b:before{content:"0" counter(j) "."}
+.stage .journey span{position:absolute;inset:0;gap:0}
+.stage .journey i{height:100%;margin-right:-1px;border-radius:0;background:none;transition:background .3s}
+.stage .journey .did{background:#1e2d69}
+.stage .journey .on{background:#305eff}
+.stage .journey button:hover span{background:#262626}
+.stage :focus-visible{outline-color:#73e3a0;border-radius:0}
+
+/* left: one step at a time */
+.stage .rail{grid-column:1;display:grid;grid-template:"steps steps" minmax(0,1fr) "meet meet" auto "act arr" auto "wif swi" auto/minmax(0,1fr) auto;padding:clamp(18px,4.4vh,50px) var(--px) clamp(14px,3.2vh,36px);max-height:none;color:var(--t);transition:color .3s}
+.stage .promise,.stage .steps li:not(.now),.stage .no{display:none}
+.stage .steps{grid-area:steps;margin:0;border:0;border-radius:0;background:none;overflow:auto;scrollbar-width:none}
+.stage .steps .now{border:0}
+.stage .steps .now>button{display:flex;align-items:baseline;justify-content:space-between;min-height:0;padding:0 0 clamp(7px,1.2vh,13px);border-bottom:1px solid var(--l);border-radius:0;color:var(--m);font-size:clamp(11px,.92vw,18px);line-height:1.3;cursor:default}
+.stage .steps .now>button>b,.stage .steps .now>button:hover b{flex:none;font:inherit;color:var(--m)}
+.stage .steps time{order:-1;font-size:inherit;color:var(--b)}
+.stage .steps time:not(.word):after{content:" AM"}
+.stage .step-body{padding:clamp(12px,2.9vh,32px) 0 0;color:var(--t);font-size:clamp(14px,1.16vw,21px);line-height:1.42;animation:.35s ease-out say}
+@keyframes say{0%{opacity:0;transform:translateY(12px)}}
+.stage .say{font-size:min(clamp(28px,3.55vw,68px),7.1vh);max-width:12.4em}
+.stage .step-body>p{margin-top:clamp(10px,2.3vh,24px);max-width:36em}
+.stage .step-body>.do{display:flex;align-items:center;margin-top:clamp(8px,1.6vh,18px);font-weight:600;color:var(--b)}
+.stage .do:before{flex:none;width:.86em;height:.86em;border:0;margin-right:.6em;background:#73e3a0}
+.stage .because,.stage .because.changed{display:grid;grid-template-columns:clamp(104px,9.4vw,176px) minmax(0,1fr);gap:0 16px;margin-top:clamp(12px,2.3vh,26px);padding:clamp(9px,1.5vh,16px) 0 0;border:0;border-top:1px solid var(--l);border-radius:0;background:none;font-size:clamp(13.5px,1.04vw,19px);line-height:1.42}
+.stage .because b,.stage .because.changed b{font-size:clamp(10.5px,.8vw,15px);line-height:1.8;color:var(--m)}
+.stage .dinesh{margin-top:clamp(10px,1.9vh,20px)}
+.stage .dinesh b{font-size:inherit;font-weight:500;color:var(--b)}
+.stage .dinesh div{flex-flow:row wrap;gap:0;margin-top:8px}
+.stage .dinesh button,.stage .dinesh button[aria-pressed=true]{min-height:44px;padding:8px 14px;margin:0 -1px -1px 0;border:1px solid var(--l);border-radius:0;background:none;color:var(--b);font-size:inherit;line-height:1.3}
+.stage .dinesh button:hover{border-color:var(--l);background:#8883}
+.stage .dinesh button[aria-pressed=true]{background:var(--b);color:var(--pb);border-color:var(--b)}
+.stage .meet{grid-area:meet;display:none;margin:0 0 clamp(10px,2vh,22px);font-size:clamp(13.5px,1.04vw,19px);line-height:1.42;color:var(--t);max-width:38em}
+.stage .meet b{color:var(--b)}
+.stage .rail-actions{grid-area:act;margin:0;padding-top:clamp(12px,2vh,22px);border-top:1px solid var(--l);gap:0;flex-wrap:nowrap}
+.stage .arrows{grid-area:arr;justify-content:flex-end;padding-top:clamp(12px,2vh,22px);border-top:1px solid var(--l);gap:0}
+.stage .rail-foot{display:contents}
+.stage .play,.stage .ghost,.stage .arrows button{min-height:46px;border-radius:0;font-size:clamp(14px,1.04vw,18px);font-weight:500}
+.stage .play{padding:0 20px;background:var(--btn);color:var(--btnt)}
+.stage .play:hover{background:var(--btn);filter:brightness(.92)}
+.stage .ghost{border:1px solid var(--l);border-left:0;background:none;color:var(--b)}
+.stage .ghost:hover,.stage .arrows button:hover:not(:disabled){background:#8883}
+.stage .arrows button{width:52px;height:46px;border:1px solid var(--l);background:none;color:var(--b)}
+.stage .arrows button+button{border-color:var(--b);background:var(--b);color:var(--pb)}
+.stage .arrows button+button:hover:not(:disabled){background:var(--b);filter:brightness(.88)}
+.stage .arrows button:disabled{border-color:var(--l);background:none;color:var(--g);opacity:.55}
+.stage .whatif{grid-area:wif;margin:0;padding-top:clamp(8px,1.3vh,14px);gap:0;font-size:clamp(13px,.98vw,17px);white-space:nowrap}
+.stage .whatif b{margin-right:12px;font-size:clamp(10.5px,.8vw,15px);color:var(--m)}
+.stage .whatif button{min-height:36px;margin-right:-1px;padding:0 12px;border:1px solid var(--l);border-radius:0;background:none;color:var(--b)}
+.stage .whatif button:hover{background:#8883}
+.stage .switch{grid-area:swi;justify-self:end;min-height:0;padding-top:clamp(8px,1.3vh,14px);font-size:clamp(13px,.98vw,17px);white-space:nowrap;color:var(--b)}
+.stage .switch i{background:var(--l)}
+.stage .switch :checked+i{background:var(--ctl)}
+.stage .switch :checked+i:before{background:var(--knob)}
+
+/* right: the phone, then who did what */
+.stage .device-col{grid-area:1/2;justify-content:center;gap:clamp(8px,1.5vh,16px);min-width:0}
+.stage .device-box{font-family:var(--font);letter-spacing:normal}
+.stage .device{box-shadow:0 0 0 1.5px #8d8d8d,0 0 0 4px #2b2b2b,0 0 0 5px #6d6d6d,0 40px 80px -10px #00000080}
+.stage .k{background:#6d6d6d}
+.stage .concept{font-size:clamp(10px,.74vw,14px);line-height:1.4;color:#ffffffc2;white-space:nowrap}
+.stage .side{grid-area:1/3;justify-content:flex-start;max-height:none;padding:clamp(18px,4.4vh,50px) 0 clamp(14px,3.2vh,36px);color:#ffffffd1}
+.stage .side h2{margin:0;padding-bottom:clamp(7px,1.2vh,13px);border-bottom:1px solid #ffffff59;font-size:clamp(11px,.84vw,16px);line-height:1.3;color:#fff}
+.stage .log{flex:0 1 auto;max-height:none;min-height:64px;margin:0;padding:12px 0 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(#0000 2px,#000 24px);mask-image:linear-gradient(#0000 2px,#000 24px)}
+.stage .log li{gap:12px;padding:5px 0;font-size:clamp(13px,.98vw,18px);line-height:1.36}
+.stage .log time{width:5.8ch;white-space:nowrap;font-size:.86em;line-height:1.58;color:#ffffffb3}
+.stage .log .none{color:#ffffffd1}
+.stage .log b,.stage .log .gp b{color:#fff;font-weight:600}
+.stage .log .you b:after{content:"";display:inline-block;width:.6em;height:.6em;margin-left:.45em;border-radius:50%;background:#73e3a0}
+.stage .dues{flex:none;margin:auto 0 0;padding:clamp(10px,1.8vh,18px) 0 0;border:0;border-radius:0;background:none;font-size:clamp(13px,.98vw,18px);line-height:1.38}
+.stage .side .dues h2{margin:0;padding:0;border:0;font-size:clamp(11px,.84vw,16px)}
+.stage .dues-num{margin-top:4px;font:400 clamp(34px,3.3vw,62px)/1.08 "TASA Orbiter Display","Inter Tight",sans-serif;letter-spacing:-.045em;color:#fff}
+.stage .dues-bar{height:clamp(12px,1.9vh,20px);margin:8px 0 10px;border-radius:0;background:#ffffff33}
+.stage .dues-bar i,.stage .dues-bar i:first-child{border-radius:0;background:#fff}
+.stage .dues-bar i:nth-child(2){background:#8faaff}
+.stage .dues-bar u{width:2px;top:-4px;bottom:-4px;background:#fff}
+.stage .sim{flex:none;margin-top:clamp(8px,1.5vh,16px);font-size:clamp(11.5px,.8vw,15px);line-height:1.4;color:#ffffffb3}
+}
+/* the owner is introduced on the first step, where there is room */
+@media (width>=720px) and (height>=780px){.stage:has(.journey button:first-child i:first-child.on) .meet{display:block}}
+@media (width>=720px) and (height<=700px){.stage .because.changed{display:none}.stage .play,.stage .ghost,.stage .arrows button{min-height:42px;height:42px}}
+/* narrower windows: the switch gets its own line */
+@media (width>=720px) and (width<=1240px){.stage .rail{grid-template:"steps steps" minmax(0,1fr) "meet meet" auto "act arr" auto "wif wif" auto "swi swi" auto/minmax(0,1fr) auto}.stage .switch{justify-self:start}}
+/* tablets and small windows: no room for the right-hand notes */
+@media (width>=720px) and (width<=1140px){
+.stage{--w:52vw;grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding-right:0}
+.stage .side{grid-area:2/1;padding:0 var(--px) 14px}
+.stage .side .sim{margin:0;color:var(--t)}
+.stage .rail{padding-bottom:12px}
+.stage .device-col{grid-area:1/2/3}
+.stage .concept{white-space:normal;text-align:center;padding:0 10px}
+}
+@media (width>=720px) and (width<=1000px){.stage .whatif{flex-wrap:wrap;white-space:normal}.stage .because,.stage .because.changed{grid-template-columns:1fr}}
+
+/* phones: the app fills the screen, the guide opens from the strip */
+.mobile{background:#151515;--g:#a0a0a0;--b:#151515;--t:#5a5a5a;--m:#305eff;--l:#d0d0d0}
+.mobile .strip{border-bottom:1px solid #3a3a3a}
+.mobile .strip-main{font-family:"Inter Tight","Inter Variable",sans-serif;font-size:clamp(14.5px,4.1vw,16px);letter-spacing:-.01em}
+.mobile .strip>small{font-family:"Geist Mono",ui-monospace,monospace;text-transform:uppercase;font-size:clamp(9px,2.75vw,10.5px);line-height:12px;letter-spacing:-.02em;color:#b4b4b4}
+.mobile .strip .strip-if{min-height:30px;padding:0 10px;margin:0 2px;border:1px solid #6d6d6d;font:500 13px/1 "Inter Tight","Inter Variable",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.mobile .strip .strip-if[aria-expanded=true]{border-color:#fff;background:#fff;color:#151515}
+.strip-extra .whatif{display:flex;gap:8px;margin:0;padding:8px 12px 12px;font:500 13.5px/1.2 "Inter Tight","Inter Variable",sans-serif}
+.strip-extra .whatif b{display:none}
+.strip-extra .whatif button{flex:1;display:grid;place-items:center;text-align:center;min-height:44px;padding:0 8px;border-radius:0;background:#fff;color:#151515}
+.mobile .strip-extra .dinesh button{border-radius:0}
+.mobile .strip-extra .dinesh button[aria-pressed=true]{border-color:#305eff;background:#305eff;color:#fff}
+.mobile-menu{background:#fff;padding:0 20px 28px;font-family:"Inter Tight","Inter Variable",sans-serif;color:var(--t);letter-spacing:-.01em}
+.mobile-menu .rail h1,.mobile-menu .no{display:none}
+.mobile-menu .rail{padding:22px 0 0}
+.mobile-menu .promise{font:500 40px/1.08 "TASA Orbiter Display","Inter Tight",sans-serif;letter-spacing:-.034em;color:var(--g)}
+.mobile-menu .promise em{display:block;color:var(--b)}
+.mobile-menu .meet{font-size:15.5px;line-height:1.42;color:var(--t)}
+.mobile-menu .meet b{color:var(--b)}
+.mobile-menu .rail-actions{gap:0;flex-wrap:nowrap}
+.mobile-menu .play,.mobile-menu .ghost{flex:1;min-height:48px;border-radius:0;font-size:15.5px;font-weight:500;white-space:nowrap}
+.mobile-menu .play{background:#305eff}
+.mobile-menu .ghost{border-left:0;background:none;border-color:var(--l);color:var(--b)}
+.mobile-menu .journey{gap:0;margin:0 -20px;background:#151515;counter-reset:j}
+.mobile-menu .journey button{counter-increment:j;position:relative;min-height:46px;padding:0;border-radius:0;border-left:1px solid #3a3a3a;display:grid;place-items:center;overflow:hidden}
+.mobile-menu .journey b,.mobile-menu .journey [aria-current] b{position:relative;z-index:1;margin:0;font:400 11.5px/1 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;color:#fff}
+.mobile-menu .journey span{position:absolute;inset:0;gap:0}
+.mobile-menu .journey i{height:100%;margin-right:-1px;border-radius:0;background:none}
+.mobile-menu .journey .did{background:#1e2d69}
+.mobile-menu .journey .on{background:#305eff}
+.mobile-menu .steps{border:0;border-radius:0;margin-top:6px}
+.mobile-menu .steps li>button{gap:14px;padding:12px 0;border-radius:0;font-size:16px;color:var(--t)}
+.mobile-menu .steps li>button>b,.mobile-menu .steps .now>button>b{order:2;font-size:16px;font-weight:500}
+.mobile-menu .steps .now>button>b{color:var(--b)}
+.mobile-menu .steps time{order:1;width:58px;font:400 13px/1 "Geist Mono",ui-monospace,monospace;color:var(--m)}
+.mobile-menu .step-body{padding:0 0 18px;font-size:15.5px;line-height:1.42;color:var(--t)}
+.mobile-menu .say{font-size:31px;margin:2px 0 12px}
+.mobile-menu .do{display:flex;align-items:center;color:var(--b)}
+.mobile-menu .do:before{flex:none;width:12px;height:12px;border:0;margin-right:9px;background:#73e3a0}
+.mobile-menu .because,.mobile-menu .because.changed{margin-top:14px;padding:12px 0 0;border:0;border-top:1px solid var(--l);border-radius:0;background:none;font-size:15px;line-height:1.42}
+.mobile-menu .because b,.mobile-menu .because.changed b{display:block;margin-bottom:4px;font:400 11.5px/1.5 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;color:var(--m)}
+.mobile-menu .dinesh button{border-radius:0;border-color:var(--l)}
+.mobile-menu .dinesh button[aria-pressed=true]{border-color:var(--b);background:var(--b);color:#fff;padding:7px 12px}
+.mobile-menu .whatif{gap:0;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--l);font-size:15px}
+.mobile-menu .whatif b{width:100%;margin-bottom:8px;font:400 11.5px/1 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;color:var(--m)}
+.mobile-menu .whatif button{min-height:46px;margin-right:-1px;border:1px solid var(--l);border-radius:0;background:none;color:var(--b)}
+.mobile-menu .switch :checked+i{background:#305eff}
+.mobile-menu .arrows{gap:0}
+.mobile-menu .arrows button{border-radius:0;border-color:var(--l);background:none}
+.mobile-menu .arrows button+button{background:var(--b);border-color:var(--b);color:#fff}
+.mobile-menu .arrows button:disabled{background:none;border-color:var(--l);color:var(--g)}
+.mobile-menu>.sim{color:var(--t)}
+.mobile-menu>.play{background:#151515}
