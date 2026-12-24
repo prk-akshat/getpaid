@@ -18,6 +18,7 @@ AI wrote all the code and the first draft of every document. I chose the problem
 | Claude Code with Opus 5.6, React and Playwright | Both prototypes | 15 minutes for the first, about two hours for the final one, then four rounds of changes |
 | ChatGPT, image generation | The look of the final app | 13 screen designs |
 | Claude Opus 5.6 | Note, deck, video, this log | One numbers sheet feeds all of them |
+| My own voice, and a Python script by Claude | The video's voice-over | I read the script once, in 85 seconds. The Python script matched its 23 lines to the scenes by their sounds |
 
 Colours, sizes and icons in the app follow Blade, Razorpay's open source design system.
 
@@ -86,6 +87,7 @@ Smaller mistakes were caught on the way. The last five came from three fresh thr
 | Screens | Drew the wireframes, wrote the prompts | Made the final screens in ChatGPT |
 | First viewer | Had only tested the app itself | Showed it to a friend, who got lost on the home page. That led to the rework |
 | What to submit | Made an 18-slide deck | Six slides, and only what the brief asks for |
+| Product note | Wrote it around the form's questions | Set the sections it must cover: market opportunity, persona, whitespace, why mobile, scope, what next |
 
 ## 5. Known limitations, risks and verification
 
