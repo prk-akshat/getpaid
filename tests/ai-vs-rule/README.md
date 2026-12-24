@@ -23,6 +23,18 @@ All figures are per 100 rupees ordered, averaged over 40 runs. The model beat ev
 
 **Assumptions that matter:** 6% gross margin, 21-day credit, 7 days' grace, some good shops walk away when asked for a lot upfront. None is measured.
 
+**What if the margin is 4%?** 24 Dec 2026. Run: `python3 sim.py 40 0.04`. Consumer goods distributors report margins of 3.5 to 5%, so 6% is kind to every policy.
+
+| Policy | Profit at 6% | Profit at 4% |
+|---|---|---|
+| Ship everything on credit | 1.07 | -0.93 |
+| Fixed limit, block if over | 3.58 | 2.30 |
+| Limit, and block if the last bill was late | 3.24 | 2.10 |
+| Same rule, but split the order instead of blocking | 4.18 | 2.71 |
+| Model picks the split | 4.45 | 2.74 |
+
+Splitting still wins. But the model's lead over the split rule falls from 0.27 to 0.03, and it makes more profit in only 24 of 40 runs. So a rule is enough to start with, and AI has to earn its place on real bills.
+
 ## Second test: would an early-payment discount add to AI's share?
 
 23 Dec 2026, about 1:55 PM IST. Run: `python3 sim_discount.py 40`, in the folder with `sim.py`. Same 80 invented shops, same 40 runs. **Answer: no, not in a useful way.**

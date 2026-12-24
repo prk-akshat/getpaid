@@ -2,7 +2,7 @@
 All shops and orders are invented. It tests the logic, not the market."""
 import numpy as np, pandas as pd, sys
 from sklearn.ensemble import HistGradientBoostingClassifier
-MARGIN=0.06; DUE=21; GRACE=7   # gross margin on goods shipped; days
+MARGIN=float(sys.argv[2]) if len(sys.argv)>2 else 0.06; DUE=21; GRACE=7   # gross margin on goods shipped; days
 def world(seed,n=80,weeks=52):
     g=np.random.default_rng(seed); rows=[]
     for s in range(n):
