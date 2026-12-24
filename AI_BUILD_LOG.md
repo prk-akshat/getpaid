@@ -19,8 +19,8 @@ AI wrote all the code and the first draft of every document. I chose the problem
 | Claude Code with Opus 5.6, React and Playwright | Both prototypes | 15 minutes for the first, about two hours for the final one, then four rounds of changes |
 | ChatGPT, image generation | The look of the final app | 13 screen designs |
 | Claude Opus 5.6 | Note, deck, video, this log | One numbers sheet feeds all of them |
-| My own voice, and a Python script by Claude | The video's voice-over | I read the script once, in 85 seconds. The Python script matched its 23 lines to the scenes by their sounds |
-| Claude, FluidSynth and the free FluidR3 instrument set (MIT licence) | The video's music | Claude wrote the notes for this film, and FluidSynth played them |
+| My own voice, and a Python script by Claude | The video's voice-over | I read the script once, in 85 seconds. The Python script matched its 23 lines to the scenes by their sounds, then evened out their loudness and tone |
+| "It's Love" by Michael Ramir C., from Mixkit, free to use in videos | The video's music | A Python script by Claude cut the track so that it lifts when Dinesh pays |
 
 Colours, sizes and icons in the app follow Blade, Razorpay's open source design system.
 
@@ -71,6 +71,7 @@ Smaller mistakes were caught on the way. The last five came from three fresh thr
 | One tap sends three reminders | Once 24 hours have passed since the customer's last message, WhatsApp allows only approved templates. The owner now presses send in each chat. | Meta's developer docs |
 | A payment link drops to what is left | A sent link's amount can't be edited. The old link closes and a new one goes out. | Razorpay's docs |
 | AI picks each shop's next step | On made-up shops this ended between 4% worse and 13% better than a rule. The rule does it now. | A simulation |
+| Music for the video | It didn't suit a product demo, and AI can't hear its own work. A musician's track replaced it. | My ear |
 | Five files that never said how old dues get into the app | Razorpay sees only payments made through it, so the list would start empty. The owner now photographs the khata, and AI asks about a figure it can't read. | An evaluator thread |
 | AI credited with ₹24,000 less at risk | That comes from a ₹15,000 ceiling I set by hand. What AI changes is how much to ask for: ₹6,000 or all ₹12,000. | An evaluator thread |
 | A plan that gave more goods to a shop that named no date | Being vague paid better than being honest, and the app's reason for ₹6,000 never mentioned Friday. Now a date means half of the old bill today, no date means all of it, and the goods are the same. | An evaluator thread |
