@@ -10,7 +10,7 @@ AI wrote all the code and the first draft of every document. I chose the problem
 
 ## 1. AI tools and models used, stage by stage
 
-From the brief to the last file took about 37 hours. I worked through the product development life cycle (PDLC), stage by stage, and each stage had a question to answer. When AI skipped ahead, I sent it back (section 3). Testing sent me back to design three times: a friend got lost on the home page, an evaluator thread asked how old dues get into the app, and three more people could not tell that the Dinesh who had promised Friday was the one ordering again.
+From the brief to the last file took about 37 hours. I worked through the product development life cycle (PDLC), stage by stage, and each stage had a question to answer. When AI skipped ahead, I sent it back (section 3). Testing sent me back to design three times: a friend got lost on the home page, an evaluator thread asked how old dues get into the app, and three more people asked for filters, a fuller Insights page and plainer dates. It also wasn't clear that the same Dinesh was ordering again, so the order screen now opens with his morning in order.
 
 | Stage | Question | Tools and models | Time and output |
 |---|---|---|---|
@@ -166,4 +166,4 @@ At 11:26 PM on 23 December I labelled 40 made-up Hinglish replies. At 9:20 the n
 - The app has 27 tests on its rules and paths, and 365 checks made with real clicks in Chrome, at laptop and phone sizes. One test walks 4,000 random paths and checks that the clock never runs backwards. An earlier version passed its 243 checks, and a fresh thread still broke the story in two places. Both now have their own checks.
 - Three fresh threads scored the finished files against the brief's five pillars. Their findings were fixed weakest first. A fourth looked only for mistakes and found seven: a festival date, a sample size, a figure worded two ways, and four "what if" moments in the app. All are fixed.
 - A second thread compared the wireframes with the PRD and Razorpay's docs, and made nine corrections.
-- The study and Razorpay's IPO filing were opened again to check every figure taken from them. The distributor quotes in the deck were read on the page they came from.
+- The study and Razorpay's IPO filing were opened again to check every figure taken from them. The distributor quotes and the India-wide survey figure in the deck were read on the pages they came from.
