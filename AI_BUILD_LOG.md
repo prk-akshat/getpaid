@@ -24,7 +24,7 @@ From the brief to the last file took about 37 hours. I worked through the produc
 
 Colours, sizes and icons in the app follow Blade, Razorpay's open source design system. One numbers sheet feeds the note, deck, video and this log.
 
-The voice in the video is mine, read once in 85 seconds. A Python script by Claude matched its 23 lines to the scenes and evened out the sound. The music is "It's Love" by Michael Ramir C., from Mixkit, free to use in videos.
+The voice in the video is mine, read once in 85 seconds. A Python script by Claude fitted its 23 lines to the scenes and adjusted the pace and the sound. The music is "It's Love" by Michael Ramir C., from Mixkit, free to use in videos.
 
 ## 2. Key prompts, workflow and agent setup
 
