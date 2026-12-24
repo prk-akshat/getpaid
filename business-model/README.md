@@ -1,8 +1,8 @@
 # Business model
 
-**[Download the Excel file](GetPaid-business-model.xlsx)** · [Open it in the browser](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fprk-akshat%2Fgetpaid%2Fmain%2Fbusiness-model%2FGetPaid-business-model.xlsx)
+**[Download the Excel file](GetPaid-business-model.xlsx)**
 
-Every figure on the deck's business pages comes from this workbook. It is a model, not a forecast. Blue cells are typed in, black cells are formulas. The first sheet marks each input as a source or my guess, and says how the pilot would check it.
+The model's figures on the deck's business pages come from this workbook. It is a model, not a forecast. Blue cells are typed in, black cells are formulas. The first sheet marks each input as a source or my guess, and says how the pilot would check it.
 
 | Sheet | What it answers |
 |---|---|
