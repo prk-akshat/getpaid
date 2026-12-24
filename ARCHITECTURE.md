@@ -19,7 +19,7 @@ Architecture notes for the full product. The prototype walks through the same st
 |---|---|---|
 | Read a khata page | AI | Every owner writes it their own way |
 | Write a message in the owner's tone for that shop | AI | A template can't sound like one person talking to another |
-| Read a reply, an order or a voice note in Hindi and English | AI | People say the same thing a hundred ways |
+| Read a reply, an order or a voice note in Hindi and English | AI | People say the same thing a hundred ways. On 40 made-up replies AI read 33 right and a keyword rule 30 ([results](tests/reply-reading)) |
 | Sort the list and suggest the next step for a shop | Rule | In simulations AI did not reliably beat it ([results](tests/ai-vs-rule)) |
 | Work out what to collect, ship and hold | Rule | The owner has to be able to check the sum |
 | Spot a payment and pause reminders | Payment alert from Razorpay | It must never be a guess |

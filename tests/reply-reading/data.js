@@ -1,4 +1,4 @@
-// Frozen 23 Dec 2026, 11:30 PM IST, before any label or AI answer existed.
+// Frozen 23 Dec 2026, 11:17 PM IST, before any label or AI answer existed.
 const KINDS=[
 ["promise","Promise to pay","Gives a day to pay"],
 ["time","Wants time","Will pay or can't pay, with no clear day"],

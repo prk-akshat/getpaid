@@ -1,0 +1,14 @@
+{
+  "person": [
+    "promise", "complaint", "promise", "order", "paid", "time", "promise", "other", "complaint", "time",
+    "promise", "other", "paid", "order", "time", "complaint", "promise", "other", "order", "time",
+    "paid", "time", "complaint", "complaint", "promise", "time", "order", "promise", "paid", "other",
+    "promise", "complaint", "other", "promise", "order", "time", "promise", "time", "time", "paid"
+  ],
+  "ai": [
+    "promise", "complaint", "time", "order", "paid", "time", "promise", "other", "complaint", "time",
+    "promise", "time", "paid", "order", "time", "complaint", "promise", "other", "order", "promise",
+    "paid", "time", "complaint", "other", "promise", "time", "order", "other", "paid", "time",
+    "promise", "complaint", "other", "promise", "order", "time", "promise", "time", "order", "paid"
+  ]
+}

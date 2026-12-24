@@ -14,11 +14,13 @@ AI wrote all the code and the first draft of every document. I chose the problem
 |---|---|---|
 | Claude Opus 5.6 with web and GitHub search | Razorpay's products, merchant pain, rivals | 29 minutes to check 42 rival features against Razorpay's public pages, and to search 6,059 public Buildathon projects for the same ideas |
 | Claude Opus 5.6 with Python and scikit-learn | Testing where AI beats a simple rule | Five simulations on made-up shops. Two ideas dropped before any design |
+| Claude Opus 5.6, in a fresh thread | Reading 40 made-up shop replies that I had labelled first | 33 of 40 read the way I had. The pass mark was 34, so it missed by one |
 | Claude Docs and its design canvas | PRD, user flows, wireframes | 28 minutes for a PRD, four user flows and 15 wireframes |
 | Claude Code with Opus 5.6, React and Playwright | Both prototypes | 15 minutes for the first, about two hours for the final one, then four rounds of changes |
 | ChatGPT, image generation | The look of the final app | 13 screen designs |
 | Claude Opus 5.6 | Note, deck, video, this log | One numbers sheet feeds all of them |
 | My own voice, and a Python script by Claude | The video's voice-over | I read the script once, in 85 seconds. The Python script matched its 23 lines to the scenes by their sounds |
+| Claude, FluidSynth and the free FluidR3 instrument set (MIT licence) | The video's music | Claude wrote the notes for this film, and FluidSynth played them |
 
 Colours, sizes and icons in the app follow Blade, Razorpay's open source design system.
 
@@ -47,7 +49,7 @@ Use only the words below, letter for letter. No other text, numbers, badges or l
 
 Image models can change words and amounts, so those were typed in code.
 
-Thirteen threads had one job each, and a coordinator passed work between them. I had earlier turned my course notes into reusable skills for discovery, strategy, flows and testing, and the threads used those.
+Thirteen threads had one job each, and a coordinator passed work between them. A fourteenth only read the 40 replies in section 5. I had earlier turned my course notes into reusable skills for discovery, strategy, flows and testing, and the threads used those.
 
 ![Thirteen threads and a coordinator. Research, five: Razorpay's products and gaps, merchant pain, rivals in India, rivals abroad, one Buildathon demo. Story, one: problem, numbers, PRD, flows, note, deck, video, tests. Build, two: first app and wireframes, final app. Craft and review, five: Razorpay's public style, lessons from my past decks, two that marked the files as an evaluator, one that looked only for mistakes. All share one numbers sheet, one decision log and one rule: open the source, then claim it.](images/agent-setup.png)
 
@@ -87,17 +89,33 @@ Smaller mistakes were caught on the way. The last five came from three fresh thr
 | Screens | Drew the wireframes, wrote the prompts | Made the final screens in ChatGPT |
 | First viewer | Had only tested the app itself | Showed it to a friend, who got lost on the home page. That led to the rework |
 | What to submit | Made an 18-slide deck | Six slides, and only what the brief asks for |
+| Reading test | Wrote 40 replies, a keyword rule and the pass mark | Labelled all 40 before AI read them |
 | Product note | Wrote it around the form's questions | Set the sections it must cover: market opportunity, persona, whitespace, why mobile, scope, what next |
 
 ## 5. Known limitations, risks and verification
 
-Not tested yet:
+### The reading test, which missed its mark
 
-- How well AI reads real replies. A test is ready: 40 made-up Hinglish replies, labelled by a person before AI sees them. The pass mark, set in advance, is 34 of 40 and better than a keyword rule.
+At 11:26 PM on 23 December I labelled 40 made-up Hinglish replies. At 9:20 the next morning, a thread that had not seen my labels read the same 40. The pass mark was set before I labelled them, and the first run counts.
+
+| | Read the way I had | Promises it saw that I hadn't |
+|---|---|---|
+| Claude Opus 5.6 | 33 of 40 | 1 |
+| Keyword rule | 30 of 40 | 0 |
+| Pass mark | 34 of 40, and better than the rule | At most 1 |
+
+- AI caught replies with no keyword in them, such as "beta bimar hai, paise hospital mein lag gaye" (my son is ill, the money went to the hospital).
+- It missed two soft yeses that I had counted as promises, "theek hai" and "haan haan ho jayega". Neither names a day. It also took one offer in two parts for a promise.
+- The app already asks the owner when it isn't sure. The pilot waits until AI gets 34 on 40 real replies.
+- It is a small test. AI wrote the replies and the keyword rule together, which made the rule's job easier.
+
+### Not tested yet
+
+- Real replies from real shops.
 - Whether a draft sounds like the owner.
 - How long a new user takes. The main path is 14 taps, counted and not timed.
 
-Limits:
+### Limits
 
 - Every shop, amount and reply is invented. The khata photo is drawn by a script, and the messages, calls and payments are simulated.
 - The evidence on wholesalers comes from one market in Shillong: 141 wholesalers, and an earlier survey there.
@@ -113,7 +131,7 @@ Limits:
 | AI gets the money wrong | It never does the sums. Rules do, and the owner approves |
 | Shops don't want to be scored | A score stays private to one wholesaler. Sharing it would need consent and a lawyer |
 
-How it was checked:
+### How it was checked
 
 - The app has 22 tests on its rules and 315 checks made with real clicks in Chrome, at laptop and phone sizes. One test walks 4,000 random paths and checks that the clock never runs backwards. An earlier version passed its 243 checks, and a fresh thread still broke the story in two places: by leaving WhatsApp early, and by stepping on after a vague reply. Both are fixed and now have their own checks.
 - Two fresh threads scored the finished files against the brief's five pillars. Their findings were fixed weakest first. A third looked only for mistakes and found seven: a festival date, a sample size, a figure worded two ways, and four "what if" moments in the app. All are fixed.
