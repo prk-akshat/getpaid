@@ -149,7 +149,7 @@ At 11:26 PM on 23 December I labelled 40 made-up Hinglish replies. At 9:20 the n
 - Every shop, amount and reply is invented. The khata photo is drawn by a script, and the messages, calls and payments are simulated.
 - The evidence on wholesalers comes from one market in Shillong: 141 wholesalers, and an earlier survey there.
 - Rivals were checked on public pages, not by using their products.
-- Only one tester is from a wholesale business, and nobody has used GetPaid on their own dues yet.
+- Three testers are too few, and nobody has used GetPaid on their own dues yet.
 - The business case rests on my guesses: ₹48,000 a month from each shop, 10, 30 or 60% of late money paid by link, and 0.5% of a bill from a lender. The five-year figures are a model, not a forecast.
 - At a 4% margin, AI's plan and the rule's plan earn almost the same in my simulation: ₹2.74 and ₹2.71 for every ₹100 ordered. So a rule does the sums.
 - Asking for half instead of all is a belief. The pilot would compare the two.
