@@ -1,4 +1,4 @@
-import { ATTENTION_SHOPS, MSG_SHOPS, NEW_STAR, SET_UP, TODAY_SHOPS } from './data'
+import { ATTENTION_SHOPS, MSG_SHOPS, NEW_STAR, SET_UP, TODAY_SHOPS, longDate } from './data'
 import { makePlan, rs, suggestedCollect } from './rules'
 import { END, at as timeOf, dineshOwes, dineshPaid, fridayPromise, initial, lastOrderCall, latest, reduce, totals, type Action, type Screen, type State } from './state'
 
@@ -32,7 +32,7 @@ export const STEPS: Step[] = [
   { id: 'list', stage: 'Ask', time: '8:40', title: 'Today’s list', screen: 'list', do: 'Tap “Review 3 reminders”',
     say: ['Three to remind, two\u00a0to\u00a0call, one to decide.'],
     note: '14 shops are late, and six need the owner today. They are grouped by what to do: send a reminder, call, or decide.',
-    why: 'Eight smaller dues wait for Saturday, so the owner chases six shops, not 14.' },
+    why: 'Eight smaller dues wait for Saturday, 16 January, so the owner chases six shops, not 14.' },
   { id: 'review', stage: 'Ask', time: '8:40', title: 'Read before it goes', screen: 'review', do: 'Tap “Continue to WhatsApp”',
     say: ['AI writes each message in your tone.'],
     note: 'Each reminder is written the way the owner talks to that shop. Change the tone or language, edit it, or leave a shop out. The ⓘ shows what the draft is based on.',
@@ -49,9 +49,9 @@ export const STEPS: Step[] = [
     say: ['AI hears a promise.', 'You confirm it.'],
     note: 'The call is not recorded. The owner says what was agreed, and AI fills in the amount and the date to check.',
     why: 'A promise made on a call is easy to forget. Here it becomes an amount and a date.' },
-  { id: 'order', stage: 'Decide', time: '9:10', title: 'He orders again', screen: 'order', do: 'Approve and send the offer',
+  { id: 'order', stage: 'Decide', time: '9:10', title: 'The same Dinesh orders again', screen: 'order', do: 'Approve and send the offer',
     say: ['A fixed limit would ship it all.', 'GetPaid asks for half now, half on Friday.'],
-    note: 'He has given a date for the old bill, so the plan asks for half of it now. His usual ₹9,000 of goods goes once it is in. Tap ⓘ to see how the plan is made.',
+    note: 'Fifteen minutes after promising ₹12,000 for Friday, 15 January, Dinesh wants ₹27,000 of goods today. The plan asks for half the old bill now. His usual ₹9,000 of goods goes once it is in.',
     why: 'His words change the plan. After “Dekhte hain”, with no date, it would ask for all ₹12,000 before the same goods go.' },
   { id: 'offer', stage: 'Decide', time: '9:14', title: 'Wait, or stop', screen: 'offer', do: 'Choose what Dinesh does, below',
     say: ['You approve once, and you can still stop it.'],
@@ -142,8 +142,8 @@ export function backward(s: State, i: number): State {
   return stateAt(prev === 'note' && vague ? 'reply' : prev, vague)
 }
 
-const INSIGHTS: Words = { title: 'What the owner can see', time: '10:30', say: ['Four answers, each with a next step.'],
-  note: 'Four questions a wholesaler asks: how long money has been stuck, when it will come, who is slowing down, and what gets shops to pay.',
+const INSIGHTS: Words = { title: 'What the owner can see', time: '10:30', say: ['Where the money stands, and what to do next.'],
+  note: 'A summary first, then four questions a wholesaler asks: how long money has been stuck, when it will come, who is slowing down, and what gets shops to pay.',
   why: 'A number on its own collects nothing, so each answer ends in something to do.' }
 
 /** Of the six, the shops with no payment, no date and no decision yet. */
@@ -177,11 +177,12 @@ function say(s: State, step: Step): Words {
     note: `GetPaid suggested ${rs(suggestedCollect(s.promiseSaved))} first. With this plan Dinesh would owe ${rs(p.owes)}, within the ₹15,000 ceiling.`, why: 'GetPaid recommends a plan. The owner knows the shop, and decides.' }
   if (s.screen === 'order' && s.stops.length) return { title: 'A new plan', time: '9:10', say: ['You stopped the first plan.', 'Now choose what to ask for.'],
     note: 'The first payment link is closed. The same plan is still suggested, and “Change plan” gives other amounts.', why: 'A shop has one open plan and one payment link at a time, so Dinesh never sees two amounts to pay.' }
-  if (step.id === 'order' && vague) return { title: 'He orders again', time: '9:10', say: ['He gave no date.', 'So the whole old bill comes first.'],
+  if (step.id === 'order' && vague) return { title: 'The same Dinesh orders again', time: '9:10', say: ['He gave no date.', 'So the whole old bill comes first.'],
     note: 'With no date from Dinesh, the same rule asks for all ₹12,000 before his usual ₹9,000 of goods goes.',
     why: 'With a date for Friday, it would ask for only half, ₹6,000, for the same goods.' }
   if (step.id === 'order' && day) { const enough = s.promise!.amount >= p.oldLeft
-    return { ...step, say: [step.say[0], enough ? `GetPaid asks for half now, half on ${day}.` : `GetPaid asks for half now. He promised ${rs(s.promise!.amount)} for ${day}.`] } }
+    return { ...step, note: `At ${timeOf(s, 'saved')} Dinesh promised ${rs(s.promise!.amount)} for ${longDate(s.promise!.date)}. At ${timeOf(s, 'order')} he wants ${rs(NEW_STAR.order)} of goods. The plan asks for ${rs(s.collect)} of the old bill first, then ships his usual ${rs(p.ship)}.`,
+    say: [step.say[0], enough ? `GetPaid asks for half now, half on ${day}.` : `GetPaid asks for half now. He promised ${rs(s.promise!.amount)} for ${day}.`] } }
   if (s.screen === 'unpaid') return { title: 'The money doesn’t come', time: s.clock, say: [`It is ${s.clock}, and no money. Nothing ships by itself.`],
     note: lastOrderCall(s) ? 'The owner called, and Dinesh still hasn’t paid. GetPaid shows each choice, and what he would owe after it.' : 'Dinesh hasn’t paid. GetPaid shows the owner each choice, and what he would owe after it.',
     why: 'GetPaid never ships on its own. If the owner doesn’t answer, nothing goes out.' }

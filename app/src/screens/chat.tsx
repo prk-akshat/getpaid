@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../app'
-import { CONTACT, MEENA_REPLY, MEENA_THANKS, NEW_STAR, ORDER_TEXT, REPLY, SATURDAY_MESSAGE, TODAY_SHOPS, VERMA_REPLY } from '../data'
+import { CONTACT, MEENA_REPLY, MEENA_THANKS, NEW_STAR, ORDER_TEXT, REPLY, SATURDAY_MESSAGE, TODAY, TODAY_SHOPS, VERMA_REPLY, longDate } from '../data'
 import { rs } from '../rules'
 import { at, before, nextUnsent, offerMessage, promiseMessage, thankYou, type State } from '../state'
 import { Icon, Tap } from '../ui/kit'
 
+/** The day is written out, so a chat never leaves the reader guessing. */
+const TODAY_TAG = longDate(TODAY)
 type Msg = { me: boolean; text?: string; pay?: number; closed?: boolean; time: string; day?: string }
 
 function messages(s: State): Msg[] {
   const id = s.chat, m: Msg[] = []
-  if (id === 'ns') m.push({ me: true, text: SATURDAY_MESSAGE, time: '5:16 PM', day: 'Saturday' })
+  if (id === 'ns') m.push({ me: true, text: SATURDAY_MESSAGE, time: '5:16 PM', day: 'Saturday, 9 January' })
   const sent = s.sentAt[id] ?? at(s, 'sent'), am = (t: string) => `${t} AM`
-  if (s.sent.includes(id)) m.push({ me: true, text: s.drafts[id].text, time: am(sent), day: 'Today' }, { me: true, pay: TODAY_SHOPS[id].due, time: am(sent) })
+  if (s.sent.includes(id)) m.push({ me: true, text: s.drafts[id].text, time: am(sent), day: TODAY_TAG }, { me: true, pay: TODAY_SHOPS[id].due, time: am(sent) })
   if (id === 'vp' && s.vermaPromised) m.push({ me: false, text: VERMA_REPLY, time: am(at(s, 'verma')) })
   if (id === 'an' && s.meenaPaid) m.push({ me: false, text: MEENA_REPLY, time: am(before(at(s, 'meena'), 2)) }, { me: true, text: MEENA_THANKS, time: am(at(s, 'meena')) })
   if (id === 'ns') {
@@ -81,7 +83,7 @@ export function Chat() {
             </div>
           </div>
         ))}
-        {unsent && msgs.length === 0 && <span className="wa-day">Today</span>}
+        {unsent && msgs.length === 0 && <span className="wa-day">{TODAY_TAG}</span>}
         {showTyping && <div className="bub them tail typing" aria-label="Dinesh is typing"><i /><i /><i /></div>}
         <div ref={end} />
       </main>

@@ -54,6 +54,17 @@ The safe amount of ₹15,000 is set by hand in this demo. After a pilot it could
 
 The owner can see, change or forget any of it. The prototype shows one of these: after the call works, it suggests calling Dinesh first next time.
 
+## What the payment record could become
+
+This is a later step. Nothing is scored, trained or lent today.
+
+| Stage | What it is | What must be true first |
+|---|---|---|
+| Now | One owner's record of each shop: bills, dates promised, dates kept, what it orders | In the prototype, on sample data |
+| After a pilot | A private payment score for that owner's own shops, for better plans | It beats a simple rule, "was the last bill late?", on bills it hasn't seen |
+| With the shop's yes | The shop shows its record to a licensed lender, who can pay the wholesaler today and let the shop pay over 30 days | Consent each time, a licensed lender who takes the risk, and RBI's digital lending rules |
+| Never | A shared list of bad payers, or a score sold to other wholesalers | It can shut a shop, and selling scores needs a credit bureau licence |
+
 ## What the agent may do
 
 | Alone, inside an approved plan | Only with the owner's yes | Never |

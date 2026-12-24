@@ -1,5 +1,5 @@
 import {
-  ATTENTION_SHOPS, CONTACT, DEFAULT_TONE, KHATA, LATER_SHOPS, MSG_SHOPS, NEW_STAR, PROMISE_DATES, SET_UP, TODAY_SHOPS, VERMA_PROMISE, draftText,
+  ATTENTION_SHOPS, CONTACT, DEFAULT_TONE, KHATA, LATER_SHOPS, MSG_SHOPS, NEW_STAR, PAST, PROMISE_DATES, SET_UP, TODAY_SHOPS, VERMA_PROMISE, draftText, longDate,
   type AttentionId, type Lang, type MsgShopId, type Tone,
 } from './data'
 import { makePlan, rs, suggestedCollect } from './rules'
@@ -9,6 +9,10 @@ export type Screen =
   | 'list' | 'review' | 'chat' | 'reply' | 'call' | 'note' | 'order' | 'offer' | 'unpaid' | 'paid'
 
 export type ListTab = 'today' | 'insights' | 'all'
+/** What happens next with a shop. Every late shop is in exactly one of these. */
+export type Next = 'remind' | 'call' | 'decide' | 'dated' | 'wait' | 'later'
+/** The list shows everything, one kind of next step, or shops picked by how late, how slow or how large. */
+export type Kind = 'all' | Next | 'back' | 'b0' | 'b1' | 'b2' | 'b3' | 'slow' | 'top'
 export interface Draft { tone: Tone; lang: Lang; text: string; leftOut: boolean }
 export interface PromiseMade { amount: number; day: string; date: string; next: string }
 export type OfferStatus = 'none' | 'sent' | 'read' | 'paid' | 'stopped' | 'unpaid' | 'credit' | 'shipped-small' | 'next-van'
@@ -56,6 +60,8 @@ export interface State {
   outcome: Partial<Record<AttentionId, { kind: 'promise'; p: PromiseMade } | { kind: 'note'; text: string }>>
   lesson: string | null
   listTab: ListTab
+  /** Which kind of shop the list is showing. */
+  kind: Kind
   /** The owner has seen how the next list changes, which ends the story. */
   nextSeen: boolean
   /** The message to open first on the review screen. */
@@ -93,7 +99,7 @@ export const initial: State = {
   sent: [], chat: 'ns', replyKind: 'tight', replied: false, chatShared: false, remindersPaused: false,
   callWith: 'ns', called: false, note: 'ready', promise: null, promiseTyped: false, promiseSaved: false, promiseMsg: null, promiseSent: false, dineshRead: null,
   vermaPromised: false, meenaPaid: false, orderIn: false, collect: 6000, offerMsg: null, offer: 'none', stops: [], orderCalls: [], goodsStopped: false, goodsLog: [],
-  outcome: {}, lesson: 'Call Dinesh first next time', listTab: 'today', nextSeen: false, focus: null, extra: [],
+  outcome: {}, lesson: 'Call Dinesh first next time', listTab: 'today', kind: 'all', nextSeen: false, focus: null, extra: [],
 }
 
 export type Action =
@@ -133,7 +139,13 @@ export const nextUnsent = (s: State) => MSG_SHOPS.find((id) => !s.sent.includes(
 const meenaPays = (s: State): State => (s.sent.includes('an') && !s.meenaPaid ? mark({ ...s, meenaPaid: true }, 'meena', 1) : s)
 const dineshPays = (s: State): State => mark(mark({ ...meenaPays(s), offer: 'paid' }, 'paid', 1), 'thanked', 1)
 
+/** Arriving at the list, or reaching the end of the story, shows everything. Going back keeps the filter. */
 export function reduce(s: State, a: Action): State {
+  const n = act(s, a)
+  return n.kind !== 'all' && a.type !== 'load' && a.type !== 'back' && (a.type === 'finish' || (n.screen === 'list' && s.screen !== 'list')) ? { ...n, kind: 'all' } : n
+}
+
+function act(s: State, a: Action): State {
   switch (a.type) {
     case 'go': return s.screen === a.screen ? s : { ...s, screen: a.screen, back: a.replace ? s.back : [...s.back, s.screen] }
     case 'back': {
@@ -209,6 +221,38 @@ export const isCompleted = (s: State, id: string) => (id === 'an' && s.meenaPaid
 export const completedCount = (s: State) => ['an', 'ns'].filter((id) => isCompleted(s, id)).length
 export const allDuesCount = (s: State) => Object.keys(TODAY_SHOPS).length + LATER_SHOPS.length - completedCount(s)
 export const readyIds = (s: State) => MSG_SHOPS.filter((id) => !s.sent.includes(id))
+/** How late a due is, in the four bands Insights uses. */
+export const BANDS = [['Up to 1 week', 1, 7], ['1 to 4 weeks', 8, 30], ['1 to 2 months', 31, 60], ['Over 2 months', 61, 999]] as const
+
+export interface Late { id: string; initials: string; name: string; due: number; daysLate: number; next: Next }
+/** Every shop that still owes, with what is left and what happens next. */
+export function lateShops(s: State): Late[] {
+  const next = (id: string): Next => {
+    if (id === 'ns' || id === 'vp' || id === 'an') return !s.sent.includes(id) ? 'remind' : (id === 'ns' && dineshPromised(s) > 0) || (id === 'vp' && s.vermaPromised) ? 'dated' : 'wait'
+    const o = s.outcome[id as AttentionId]
+    return o ? (o.kind === 'promise' ? 'dated' : 'wait') : id === 'ss' ? 'decide' : 'call'
+  }
+  return [
+    ...Object.values(TODAY_SHOPS).filter((x) => !isCompleted(s, x.id)).map((x) => ({ id: x.id, initials: x.initials, name: x.name, daysLate: x.daysLate, due: x.id === 'ns' ? x.due - dineshPaid(s) : x.due, next: next(x.id) })),
+    ...LATER_SHOPS.map((x) => ({ ...x, next: 'later' as const })),
+  ]
+}
+export const sumDue = (l: { due: number }[]) => l.reduce((n, x) => n + x.due, 0)
+/** Takes ten days or more longer to pay than four bills ago. */
+export const slower = (id: string) => PAST[id].days[3] - PAST[id].days[0] > 9
+export const largest = (s: State) => [...lateShops(s)].sort((a, b) => b.due - a.due).slice(0, 3)
+/** The shops one filter shows. */
+export function shopsOf(s: State, k: Kind): Late[] {
+  const l = lateShops(s)
+  if (k === 'all' || k === 'back') return l
+  if (k === 'slow') return l.filter((x) => slower(x.id))
+  if (k === 'top') return largest(s)
+  const b = BANDS[['b0', 'b1', 'b2', 'b3'].indexOf(k)]
+  return b ? l.filter((x) => x.daysLate >= b[1] && x.daysLate <= b[2]) : l.filter((x) => x.next === k)
+}
+/** Average days the late shops took to pay, on their latest bill and four bills ago. */
+export const daysToPay = (i: 0 | 3) => { const p = Object.values(PAST); return Math.round(p.reduce((n, x) => n + x.days[i], 0) / p.length) }
+
 /** Overdue money at all 14 shops right now, oldest last. */
 export function ageing(s: State) {
   const all = [
@@ -216,7 +260,7 @@ export function ageing(s: State) {
     ...LATER_SHOPS.map((x) => ({ id: x.id, days: x.daysLate, due: x.due })),
   ].filter((x) => x.due > 0)
   const band = (label: string, from: number, to: number) => { const a = all.filter((x) => x.days >= from && x.days <= to); return { label, shops: a.length, due: a.reduce((n, x) => n + x.due, 0) } }
-  return { shops: all.length, due: all.reduce((n, x) => n + x.due, 0), bands: [band('Up to 1 week', 1, 7), band('1 to 4 weeks', 8, 30), band('1 to 2 months', 31, 60), band('Over 2 months', 61, 999)] }
+  return { shops: all.length, due: all.reduce((n, x) => n + x.due, 0), bands: BANDS.map(([label, from, to]) => band(label, from, to)) }
 }
 
 /** Money with a date on it. */
@@ -259,7 +303,7 @@ export const thankYou = (s: State) => {
   const p = makePlan(s.collect)
   const n = (x: number) => rs(x).slice(1)
   const rest = p.oldLeft === 0 ? '' : s.promiseSaved && s.promise ? ` Baaki ${n(Math.min(p.oldLeft, s.promise.amount))} ${s.promise.day} ko.` : ` Baaki ${n(p.oldLeft)} bhi jaldi bhej dena.`
-  return `Dinesh bhai, ${n(s.collect)} mil gaye, dhanyavaad! ${n(p.ship)} ka maal nikal raha hai.${rest} Happy Sankranti!`
+  return `Dinesh bhai, ${n(s.collect)} mil gaye, dhanyavaad! ${n(p.ship)} ka maal nikal raha hai.${rest}`
 }
 
 export const payments = (s: State) => [
@@ -290,7 +334,7 @@ export function activity(s: State): LogLine[] {
   if (s.called) l.push({ time: at(s, 'called'), who: 'You', text: 'Called Dinesh' })
   if (s.note === 'done') l.push({ time: at(s, 'heard'), who: 'GetPaid', text: s.promiseTyped ? 'Laid out the promise for you to check' : 'Turned your voice note into a promise to check' })
   if (s.promiseSaved) l.push({ time: at(s, 'saved'), who: 'You', text: s.promiseSent ? 'Saved the promise and sent it to Dinesh' : 'Saved the promise' })
-  if (s.vermaPromised) l.push({ time: at(s, 'verma'), who: 'GetPaid', text: `Read Verma ji’s reply and saved ${rs(VERMA_PROMISE)} for Wednesday` })
+  if (s.vermaPromised) l.push({ time: at(s, 'verma'), who: 'GetPaid', text: `Read Verma ji’s reply and saved ${rs(VERMA_PROMISE)} for ${longDate('13 January')}` })
   if (s.orderIn) l.push({ time: at(s, 'order'), who: 'Dinesh', text: `Ordered ${rs(NEW_STAR.order)} of goods` })
   s.stops.forEach((x, i) => {
     l.push({ time: x.offered, who: 'You', text: `Approved ${i ? 'a new' : 'the'} plan and its offer` })

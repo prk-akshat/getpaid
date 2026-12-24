@@ -32,7 +32,7 @@ function Banner() {
   const paid = justPaid(s)
   const order = s.orderIn && s.offer === 'none'
   if (!paid && !order) return null
-  const [t, sub, go] = paid ? [`${rs(s.collect)} received from Dinesh`, 'Thank-you sent. Loading slip is with the godown.', 'paid' as const] : ['New order from Dinesh', `${rs(NEW_STAR.order)} of goods, for the 10:30 van`, 'order' as const]
+  const [t, sub, go] = paid ? [`${rs(s.collect)} received from Dinesh`, 'Thank-you sent. Loading slip is with the godown.', 'paid' as const] : ['New order from Dinesh', s.promiseSaved && s.promise ? `He promised ${s.promise.day}. Now he wants ${rs(NEW_STAR.order)} of goods today` : `${rs(NEW_STAR.order)} of goods, for the 10:30 van`, 'order' as const]
   return (
     <Tap key={go} className="banner" {...(hint === 'banner' ? { 'data-hinted': '' } : {})} onClick={() => d({ type: 'go', screen: go })}>
       <span className="banner-ic"><Icon name="Slip" size={20} /></span><span className="grow"><b>{t}</b><small>{sub}</small></span><time>now</time>

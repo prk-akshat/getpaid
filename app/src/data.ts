@@ -133,6 +133,17 @@ export const LOADS: Record<number, [number, number, number, number]> = {
 }
 export const COLLECT_OPTIONS = [0, 5000, 6000, 12000]
 
+/** One way to write a date, always with its day. The story runs from December 2026 to January 2027. */
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const dayOf = (date: string) => { const [d, m] = date.split(' '); return DAYS[new Date(Date.UTC(m === 'January' ? 2027 : 2026, { January: 0, November: 10, December: 11 }[m]!, +d)).getUTCDay()] }
+/** '15 January' becomes 'Friday, 15 January'. */
+export const longDate = (date: string) => `${dayOf(date)}, ${date}`
+/** For narrow rows: 'Fri, 15 Jan'. */
+export const shortDate = (date: string) => { const [d, m] = date.split(' '); return `${dayOf(date).slice(0, 3)}, ${d} ${m.slice(0, 3)}` }
+export const TODAY = '11 January'
+/** When the eight smaller dues get their reminder. */
+export const LATER_DAY = '16 January'
+
 export const PROMISE_DATES = [
   { day: 'Wednesday', date: '13 January', next: 'Thursday' },
   { day: 'Friday', date: '15 January', next: 'Saturday' },
@@ -153,7 +164,7 @@ export const YESTERDAY = [
 ]
 
 /** The day the khata was photographed. Today is 11 January, so there are three weeks of use behind the list. */
-export const SET_UP = { short: '17 Dec', long: '17 December' }
+export const SET_UP = { short: shortDate('17 December'), long: longDate('17 December') }
 /** Page 1 of the paper khata. Bills are due after 21 days, so the date in the margin gives the days late. */
 export const KHATA: { name: string; due: number; bill: string; unclear?: number[] }[] = [
   { name: 'Maa Kripa', due: 22000, bill: '9/12' },

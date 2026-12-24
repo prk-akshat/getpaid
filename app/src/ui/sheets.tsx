@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../app'
-import { CONTACT, COLLECT_OPTIONS, GOODS, MSG_SHOPS, NEW_STAR, ORDER_TEXT, PAST, PROMISE_DATES, TODAY_SHOPS, LATER_SHOPS, type AttentionId, type MsgShopId } from '../data'
+import { CONTACT, COLLECT_OPTIONS, GOODS, MSG_SHOPS, NEW_STAR, ORDER_TEXT, PAST, PROMISE_DATES, TODAY_SHOPS, LATER_SHOPS, LATER_DAY, longDate, shortDate, type AttentionId, type MsgShopId } from '../data'
 import { inr, loadText, makePlan, rs, suggestedCollect } from '../rules'
 import { dineshPaid, fridayPromise, laterTotal } from '../state'
 import { Button, Choices, Icon, Sheet } from './kit'
@@ -117,10 +117,10 @@ export function ShopSheet({ id }: { id: string }) {
       <p className="so">{up > 9 ? `${up} days slower than four bills ago.` : 'Pays in about the same time each bill.'}</p>
       <dl className="facts">
         <div><dt>Usual order</dt><dd>{rs(p.usual)}</dd></div>
-        <div><dt>Last payment</dt><dd>{paid ? `${rs(paid)} today` : `${rs(p.paid[0])} on ${p.paid[1]}`}</dd></div>
+        <div><dt>Last payment</dt><dd>{paid ? `${rs(paid)} today` : `${rs(p.paid[0])} on ${shortDate(p.paid[1])}`}</dd></div>
         <div><dt>What works</dt><dd>{best}</dd></div>
       </dl>
-      {next ? <div className="stack"><Button onClick={next.f}>{next.t}</Button></div> : <p className="hint-text">Smaller due, so it’s left alone today. Its reminder comes up on Saturday.</p>}
+      {next ? <div className="stack"><Button onClick={next.f}>{next.t}</Button></div> : <p className="hint-text">Smaller due, so it’s left alone today. Its reminder comes up on {longDate(LATER_DAY)}.</p>}
     </Sheet>
   )
 }
@@ -135,7 +135,7 @@ export function NextList() {
     <Sheet title={`${p.next}’s list`}>
       <p className="sheet-text">If {p.day}’s {rs(Math.min(p.amount, left))} doesn’t come, Dinesh is back on the list. Here is where he goes.</p>
       <div className="nextlist">
-        <h3><Icon name="MessageCircle" size={18} />Send a reminder</h3><ul>{where === 'msg' && me}<li><span className="avatar">8</span><span className="grow"><b>Smaller dues</b><small>Planned for Saturday</small></span><b>{rs(laterTotal())}</b></li></ul>
+        <h3><Icon name="MessageCircle" size={18} />Send a reminder</h3><ul>{where === 'msg' && me}<li><span className="avatar">8</span><span className="grow"><b>Smaller dues</b><small>Planned for {longDate(LATER_DAY)}</small></span><b>{rs(laterTotal())}</b></li></ul>
         <h3><Icon name="Phone" size={18} />Call them</h3><ul>{where === 'call' ? me : <li className="quiet">Shops you haven’t reached yet</li>}</ul>
         {where === 'ask' && <><h3><Icon name="User" size={18} />Decide</h3><ul>{me}</ul></>}
       </div>
@@ -154,7 +154,7 @@ export function CallOutcome({ id }: { id: AttentionId }) {
     say(date ? `Promise saved for ${date.day}` : 'Saved')
   }
   const opts = id === 'ss'
-    ? ['Visit the shop today', 'No new goods until paid', 'Ask again on Saturday']
+    ? ['Visit the shop today', 'No new goods until paid', 'Ask again on Saturday, 16 January']
     : ['No answer, try later', 'Wants to talk again']
   return (
     <Sheet title={id === 'ss' ? shop.name : `What did ${shop.name} say?`}>

@@ -179,9 +179,9 @@ export function Transactions() {
       <main className="scroll">
         {tab === 's' ? <div className="settle"><p className="none">Money moves to your bank two working days after a shop pays.</p><ul className="txns">{SETTLEMENTS.map((x) => <li key={x.of} className="txn still"><span className="grow"><b>Collected {x.of}</b><small>{x.when}</small></span><span className="right"><b>{rs(x.amount)}</b><span className={`tag ${x.done ? '' : 'tag-wait'}`}>{x.done ? 'Settled' : 'On the way'}</span></span></li>)}</ul><p className="none">Sample amounts, before Razorpay’s fees</p></div> : <>
           {onlyGp && <p className="filter-note">Showing GetPaid payments only <Tap className="plain blue" onClick={() => setOnly(false)}>Clear</Tap></p>}
-          <div className="day"><span>Today, 11 January</span><span>{sum(today)}</span></div>
+          <div className="day"><span>Monday, 11 January</span><span>{sum(today)}</span></div>
           {today.length ? <ul className="txns">{today.map((p) => row(p, true))}</ul> : <p className="none">{q ? 'No payments match today' : 'No payments yet today'}</p>}
-          {!onlyGp && <><div className="day"><span>Yesterday, 10 January</span><span>{sum(yest)}</span></div>
+          {!onlyGp && <><div className="day"><span>Sunday, 10 January</span><span>{sum(yest)}</span></div>
             {yest.length ? <ul className="txns">{yest.map((p) => row(p))}</ul> : <p className="none">No payments match</p>}
             {more || q ? OLDER.map((o) => { const r = o.rows.filter((p) => hit(p.name)); return r.length ? <div key={o.day}><div className="day"><span>{o.day}</span><span>{sum(r)}</span></div><ul className="txns">{r.map((p) => row(p))}</ul></div> : null })
               : <p className="none"><Tap className="plain blue" onClick={() => setMore(true)}>Show older payments</Tap></p>}</>}

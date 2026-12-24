@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useApp } from '../app'
-import { CONTACT, LANGS, MSG_SHOPS, NEW_STAR, REPLY, TODAY_SHOPS, TONES, VOICE_NOTE, draftText, type Lang, type MsgShopId, type Tone } from '../data'
+import { CONTACT, LANGS, MSG_SHOPS, NEW_STAR, REPLY, TODAY_SHOPS, TONES, TODAY, VOICE_NOTE, draftText, longDate, shortDate, type Lang, type MsgShopId, type Tone } from '../data'
 import { fullCredit, loadText, makePlan, rs, suggestedCollect } from '../rules'
 import { END, at as timeOf, dineshOwes, fridayPromise, lastOrderCall, offerMessage, promiseMessage, thankYou } from '../state'
 import { Avatar, Band, BlueBar, Button, Confirm, Footer, Icon, Stages, Tap, WhiteBar } from '../ui/kit'
@@ -195,6 +195,20 @@ export function Note() {
 }
 
 // ---------- E1 New order ----------
+/** The same Dinesh, in the order things happened today. */
+function Morning() {
+  const { s } = useApp()
+  const p = s.promiseSaved ? s.promise : null
+  return (
+    <section className="morning" aria-label="Dinesh this morning"><h2>Dinesh this morning<small>{longDate(TODAY)}</small></h2>
+      <ol>
+        {p ? <li><time>{timeOf(s, 'saved')}</time><p><b>Promised {rs(p.amount)} for {longDate(p.date)}</b>For the old bill, on your call</p></li>
+          : <li><time>{timeOf(s, 'shared')}</time><p><b>Gave no date for the {rs(NEW_STAR.owes)} he owes</b>In his WhatsApp reply</p></li>}
+        <li className="now"><time>{timeOf(s, 'order')}</time><p><b>Orders {rs(NEW_STAR.order)} more for today’s van</b>The old bill is still unpaid</p></li>
+      </ol></section>
+  )
+}
+
 export function Order() {
   const { s, d, open } = useApp()
   const p = makePlan(s.collect), full = fullCredit()
@@ -206,7 +220,8 @@ export function Order() {
     <div className="screen white">
       <WhiteBar title="New order" right="Van leaves at 10:30" />
       <main className="scroll order">
-        <Tap className="order-head" onClick={() => open(<OrderDetails />)}><Icon name="WhatsApp" size={26} /><span className="grow"><b>Dinesh, New Star</b><small>Order received on WhatsApp</small></span><b className="amt">{rs(NEW_STAR.order)}</b><Icon name="ChevronRight" size={20} /></Tap>
+        <Tap className="order-head" onClick={() => open(<OrderDetails />)}><Icon name="WhatsApp" size={26} /><span className="grow"><b>Dinesh, New Star</b><small>On WhatsApp at {timeOf(s, 'order')}</small></span><b className="amt">{rs(NEW_STAR.order)}</b><Icon name="ChevronRight" size={20} /></Tap>
+        <Morning />
         <div className="owes"><span>Already owes {rs(NEW_STAR.owes)}</span><span>Credit limit {rs(NEW_STAR.creditLimit)}</span></div>
         <Band tone="ai" right={<Tap className="plain blue" onClick={() => open(<ChangePlan />)}><Icon name="Edit" size={18} />Change plan</Tap>}>{mine ? 'Your plan' : 'Recommended plan'}<InfoDot kind="order" /></Band>
         <p className="plan-line">{s.collect ? `Collect ${rs(p.collect)} before shipping ${rs(p.ship)} of goods.` : `Ship ${rs(p.ship)} of goods on credit today.`}</p>
@@ -286,7 +301,7 @@ function Outcome() {
         <div className="lead neutral"><Icon name={s.offer === 'stopped' ? 'StopCircle' : 'Package'} size={25} /><div className="grow"><h2>{V.h}</h2><p>{V.p}</p></div></div>
         <ul className="ticks">{V.ticks.map((x) => <li key={x}><Icon name="Check" size={21} /><span className="grow">{x}</span><time>{V.t} am</time></li>)}</ul>
         <Band tone="strong" right={rs(o.old + o.goods)}>Dinesh still owes</Band>
-        <dl className="facts flush"><div><dt>{day ? `Old bill, promised for ${day.day}` : 'Old bill, no date yet'}</dt><dd>{rs(o.old)}</dd></div>{o.goods > 0 && <div><dt>New goods on credit</dt><dd>{rs(o.goods)}</dd></div>}</dl>
+        <dl className="facts flush"><div><dt>{day ? `Old bill, promised for ${shortDate(day.date)}` : 'Old bill, no date yet'}</dt><dd>{rs(o.old)}</dd></div>{o.goods > 0 && <div><dt>New goods on credit</dt><dd>{rs(o.goods)}</dd></div>}</dl>
         <div className="hold"><Icon name="Package" size={24} /><span className="grow">Goods on hold</span><b>{rs(NEW_STAR.order - o.goods)}</b></div>
       </main>
       <Footer ruled>
@@ -323,7 +338,7 @@ export function Unpaid() {
 export function Paid() {
   const { s, d, open } = useApp()
   const p = makePlan(s.collect), o = dineshOwes(s), stop = s.goodsStopped, gone = s.clock === END
-  const day = s.promiseSaved && s.promise ? s.promise.day : null
+  const day = s.promiseSaved && s.promise ? shortDate(s.promise.date) : null
   return (
     <div className="screen white">
       <WhiteBar title="New Star order" right="Van leaves at 10:30" onBack={() => d({ type: 'finish' })} />
@@ -339,7 +354,7 @@ export function Paid() {
         </ul>
         <Band tone="strong" right={rs(o.old + o.goods)}>Dinesh still owes</Band>
         <dl className="facts flush">
-          <div><dt>{day ? `Old bill due ${day}` : 'Old bill'}</dt><dd>{rs(o.old)}</dd></div>
+          <div><dt>{day ? `Old bill, promised for ${day}` : 'Old bill'}</dt><dd>{rs(o.old)}</dd></div>
           <div><dt>New goods on credit</dt><dd>{rs(o.goods)}</dd></div>
         </dl>
         <div className="hold"><Icon name="Package" size={24} /><span className="grow">Goods on hold</span><b>{rs(NEW_STAR.order - o.goods)}</b></div>

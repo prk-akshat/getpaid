@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { GOODS, KHATA, LATER_SHOPS, LOADS, MERCHANT, PAGES_BEFORE, PROMISE_DATES, TODAY_SHOPS, TREND, YESTERDAY } from './data'
+import { GOODS, KHATA, LATER_SHOPS, LOADS, MERCHANT, PAGES_BEFORE, PROMISE_DATES, TODAY_SHOPS, TREND, YESTERDAY, longDate, shortDate } from './data'
 import { fullCredit, inr, loadValue, makePlan, suggestedCollect } from './rules'
-import { activity, ageing, allDuesCount, completedCount, dineshOwes, expected, reduce, thankYou, totals, type Action, type State } from './state'
+import { activity, ageing, allDuesCount, completedCount, daysToPay, dineshOwes, expected, laterTotal, reduce, shopsOf, sumDue, thankYou, totals, type Action, type Kind, type State } from './state'
 import { STEPS, backward, forward, noDate, stateAt, stepIndex, stepOf, words } from './story'
 
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
@@ -197,4 +197,23 @@ describe('the guide says what the owner chose', () => {
   it('the arrows reach the same place as the links on the usual path', () => {
     for (let i = 0; i < STEPS.length - 1; i++) expect(forward(stateAt(STEPS[i].id), i)).toEqual(stateAt(STEPS[i + 1].id))
   })
+})
+
+describe('filters and the Insights summary', () => {
+  const kinds: Kind[] = ['remind', 'call', 'decide', 'dated', 'wait', 'later'], bands: Kind[] = ['b0', 'b1', 'b2', 'b3']
+  it('puts every late shop in one kind and one band, at every step, plain or vague', () => {
+    for (const vague of [false, true]) for (const x of STEPS) {
+      const s = stateAt(x.id, vague), all = ageing(s)
+      for (const set of [kinds, bands]) { const l = set.flatMap((k) => shopsOf(s, k)); expect(l.length).toBe(all.shops); expect(sumDue(l)).toBe(all.due) }
+    }
+  })
+  it('splits all late money into dated, no date and Saturday', () => {
+    for (const x of STEPS) { const s = stateAt(x.id), t = totals(s); expect(t.promised + t.open + laterTotal()).toBe(ageing(s).due) }
+  })
+  it('writes each date with the right day', () => {
+    expect([longDate('17 December'), longDate('11 January'), longDate('13 January'), shortDate('15 January'), longDate('16 January')]).toEqual(['Thursday, 17 December', 'Monday, 11 January', 'Wednesday, 13 January', 'Fri, 15 Jan', 'Saturday, 16 January'])
+    for (const p of PROMISE_DATES) expect(longDate(p.date)).toBe(`${p.day}, ${p.date}`)
+  })
+  it('works out the average days to pay from the shops’ own records', () => { expect([daysToPay(0), daysToPay(3)]).toEqual([23, 28]) })
+  it('clears a filter when the owner comes back to the list', () => { const s = { ...stateAt('order'), kind: 'call' as const }; expect(reduce(s, { type: 'toList' }).kind).toBe('all') })
 })

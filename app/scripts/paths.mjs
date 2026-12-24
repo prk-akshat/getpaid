@@ -43,7 +43,7 @@ const pathA = [
     await see('₹6,000 received from Dinesh'); await tap('₹6,000 received from Dinesh'); await see('Payment received'); await owes('₹15,000')
     await tap('Back to the list'); await sums('₹16,200', '₹13,000', '₹71,500'); await see('If he keeps Friday’s promise, he can take more goods next time.')
     await tap('Forget'); await see('Forgotten'); await tap('Undo'); await see('Call Dinesh first next time'); await tap('See how the next list changes'); await see('Saturday’s list'); await see('He gave a date when you called'); await p.keyboard.press('Escape')
-    await tap('Back'); await see('₹84,500'); await p.locator('.nav').getByText('Transactions').click(); await see('Meena ji, Annapurna')
+    await tap('Back', { exact: true }); await see('₹84,500'); await p.locator('.nav').getByText('Transactions').click(); await see('Meena ji, Annapurna')
   }),
   run('khata photo', 'today', async (t) => {
     const add = t.g.getByRole('button', { name: 'Add 5 shops' }), off = async (want) => { checks++; if (await add.isDisabled() !== want) problems.push(`khata photo: Add should be ${want ? 'off' : 'on'}`) }
@@ -136,18 +136,39 @@ await Promise.all([
     const ins = async () => { await t.g.getByRole('tab', { name: 'Insights' }).click(); await t.see('₹24,000 is more than two months late') }
     await ins(); await t.see('₹74,000'); await t.see('₹57,000'); await t.see('No shop has given a date yet'); await t.tap('See Dinesh’s record'); await t.see('Palasia'); await t.p.keyboard.press('Escape')
     await t.tap('Decide on Shiv Shakti'); await t.g.getByRole('radio', { name: 'Visit' }).click(); await t.see('See Shiv Shakti')
-    await t.tap('Call Maa Kripa General'); await t.tap('End call'); await t.g.getByRole('radio', { name: /Will pay on Friday/ }).click(); await t.see('Done so far'); await t.sums('₹0', '₹22,000', '₹78,700'); await ins(); await t.see('₹22,000 has a date this week'); await t.see('Call Jai Ambe Kirana')
+    await t.tap('Call Maa Kripa General'); await t.tap('End call'); await t.g.getByRole('radio', { name: /Will pay on Friday/ }).click(); await t.see('Done so far'); await t.sums('₹0', '₹22,000', '₹78,700'); await ins(); await t.see('₹22,000 has a date'); await t.see('Call Jai Ambe Kirana')
     await t.tap('Review 3 reminders'); await t.see('Review reminders')
   }),
+  run('one Dinesh, one morning', 'order', async (t) => {
+    await t.see('Dinesh this morning'); await t.see('Monday, 11 January'); await t.see('Promised ₹12,000 for Friday, 15 January'); await t.see('Orders ₹27,000 more for today’s van'); await t.guide('The same Dinesh orders again'); await t.guide('At 8:55 Dinesh promised ₹12,000 for Friday, 15 January. At 9:10 he wants ₹27,000')
+    for (const id of ['today', 'scan', 'home', 'list', 'review', 'send', 'reply', 'note', 'order', 'offer', 'paid', 'done', 'insights']) { await t.p.evaluate((x) => { location.hash = '#/' + x }, id); await t.p.waitForTimeout(80); checks++; if (/sankranti/i.test(await t.p.locator('body').innerText())) problems.push(`${id}: names a festival`) }
+  }),
+  run('filters on today’s list', 'list', async (t) => {
+    const pill = (n) => t.g.getByRole('button', { name: n, exact: true }).click()
+    await pill('Call 2'); await t.see('Maa Kripa General'); await t.not('Send a reminder'); await t.not('Verma Provision'); await t.see('Review 3 reminders'); await pill('Decide 1'); await t.see('Shiv Shakti Stores'); await t.not('Maa Kripa General'); await pill('All 6'); await t.see('Send a reminder')
+    await pill('Remind 3'); await t.tap('Review 3 reminders'); await t.see('Review reminders')
+  }),
+  run('filters on all shops', 'list', async (t) => {
+    await t.g.getByRole('tab', { name: /All shops/ }).click(); const n = async (k) => { checks++; const got = await t.g.locator('.rows > li').count(); if (got !== k) problems.push(`filters: ${got} shops, not ${k}`) }
+    const tile = (x) => t.g.locator('.nx', { hasText: x }).click(), pill = (x) => t.g.locator('.kind', { hasText: x }).click()
+    await n(14); await tile('Remind'); await t.see('3 shops, ₹36,200 due'); await n(3); await tile('Call'); await t.see('2 shops, ₹40,500 due'); await tile('Decide'); await t.see('1 shop, ₹24,000 due'); await tile('On Saturday'); await t.see('8 shops, ₹54,300 due'); await n(8)
+    await pill('Three largest'); await t.see('3 shops, ₹64,500 due'); await pill('Paying slower'); await t.see('2 shops, ₹36,000 due'); await pill('Up to 1 week'); await t.see('8 shops, ₹74,000 due'); await pill('1 to 4 weeks'); await t.see('5 shops, ₹57,000 due'); await pill('Over 2 months'); await t.see('1 shop, ₹24,000 due'); await t.tap('Show all'); await n(14)
+    await tile('Call'); await t.tap('Jai Ambe Kirana'); await t.tap('Call Santosh bhai'); await t.see('This call is not recorded'); await t.tap('End call'); await t.see('To do today')
+  }),
+  run('insights open the shops behind a number', 'done', async (t) => {
+    const ins = () => t.g.getByRole('tab', { name: 'Insights' }).click()
+    await ins(); await t.see('13 shops owe ₹1,38,800. 46% of it is with three of them.'); await t.see('Reminder on Saturday, 16 January'); await t.see('28 days'); await t.see('41% after a message')
+    await t.tap('Has a date'); await t.see('2 shops, ₹20,000 due'); await ins(); await t.tap('Three largest dues'); await t.see('3 shops, ₹64,500 due'); await ins(); await t.tap('1 to 4 weeks'); await t.see('5 shops, ₹57,000 due'); await ins(); await t.tap('No date yet'); await t.see('What came back')
+  }),
   run('insights at 10:30', 'done', async (t) => {
-    await t.g.getByRole('tab', { name: 'Insights' }).click(); await t.see('₹1,38,800'); await t.see('₹13,000 has a date this week'); await t.see('₹57,800'); await t.see('₹71,500 has no date')
+    await t.g.getByRole('tab', { name: 'Insights' }).click(); await t.see('₹1,38,800'); await t.see('₹13,000 has a date'); await t.see('₹57,800'); await t.see('₹71,500 has no date')
   }),
   run('every info button', 'list', async (t) => {
     const info = async (label, ...text) => { await t.tap(label); await t.see('Nothing has been trained'); await t.tap('Show what it looks at'); for (const x of text) await t.see(x); await t.see('Nothing has been trained'); await t.p.keyboard.press('Escape') }
     await info('How shops are sorted', 'Eight smaller dues'); await t.tap('What does “pay in parts” mean?'); await t.see('Example: Dinesh owes ₹12,000'); await t.p.keyboard.press('Escape')
     const go = (i) => t.p.evaluate((x) => { location.hash = '#/' + x }, i)
     await go('review'); await info('How reminders are written', 'own payment link'); await go('reply'); await info('How replies are read', 'Dinesh', 'no promise is saved')
-    await go('note'); await info('How a promise is found', 'Friday, 15 January'); await go('order'); await info('How this plan is made', 'Use what he said', 'Why half', '₹12,000 on Friday', 'When a shop orders again before paying', '₹15,000 ceiling was set by hand')
+    await go('note'); await info('How a promise is found', 'Friday, 15 January'); await go('order'); await info('How this plan is made', 'Use what he said', 'Why half', '₹12,000 on Fri, 15 Jan', 'When a shop orders again before paying', '₹15,000 ceiling was set by hand')
     await go('done'); await info('How it learned this', 'thin proof')
   }),
   run('leaves the chats before he replies', 'review', async (t) => {
@@ -197,7 +218,7 @@ await Promise.all([
       await t.p.setViewportSize({ width: w, height: 760 }); await t.p.evaluate((i) => { location.hash = '#/' + i }, id); await t.p.waitForTimeout(90)
       await t.p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
       checks++
-      const bad = await t.p.evaluate(() => { const o = []; if (document.documentElement.scrollWidth > innerWidth) o.push('page'); const g = document.querySelector('.glass').getBoundingClientRect(); for (const e of document.querySelectorAll('.app *')) { const r = e.getBoundingClientRect(); if (r.width && r.right > g.right + 1 && e.children.length === 0 && e.textContent.trim()) o.push(e.className + ':' + e.textContent.slice(0, 40)) } return o })
+      const bad = await t.p.evaluate(() => { const o = []; if (document.documentElement.scrollWidth > innerWidth) o.push('page'); const g = document.querySelector('.glass').getBoundingClientRect(); for (const e of document.querySelectorAll('.app *')) { const r = e.getBoundingClientRect(); if (r.width && r.right > g.right + 1 && e.children.length === 0 && e.textContent.trim() && !e.closest('.kinds,.nx-row')) o.push(e.className + ':' + e.textContent.slice(0, 40)) } return o })
       if (bad.length) problems.push(`${w}px ${id}: ${bad.join('; ')}`)
     }
   }, { reducedMotion: 'reduce' }),

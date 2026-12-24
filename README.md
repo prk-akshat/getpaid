@@ -1,4 +1,4 @@
-![GetPaid. Dinesh owes you 12,000 rupees. You've known him for years. How do you ask? The case in four pictures: a message to a regular customer, typed and still not sent; a page of the paper khata that becomes a short list; Friday ko poora 12,000 dega, so collect 6,000 now and ship 9,000; a 2% fee only on late money by link.](images/cover.png)
+![GetPaid. Dinesh owes you 12,000 rupees. You've known him for years. How do you ask? The case in four pictures: a message to a regular customer, typed and still not sent; a page of the paper khata that becomes a short list; Friday ko poora 12,000 dega, so collect 6,000 now and ship 9,000; 13 lakh wholesale firms, starting with grocery, and 19.9 crore rupees a year from the first 10,000.](images/cover.png)
 
 # GetPaid
 
@@ -16,8 +16,8 @@ By Akshat Pareek, IIM Bangalore. Track 2. This is a student concept, not a Razor
 2. The GetPaid card on Home says six shops need the owner today.
 3. Read the three reminders, then press send in each chat.
 4. Dinesh replies that money is tight. Call him, then say in one line what you agreed.
-5. He orders ₹27,000 more. Approve the plan: collect ₹6,000, ship ₹9,000.
-6. Choose whether he pays. At 10:30, see where all six shops stand.
+5. Fifteen minutes after promising Friday, the same Dinesh orders ₹27,000 more. Approve the plan: collect ₹6,000, ship ₹9,000.
+6. Choose whether he pays. At 10:30, see where all six shops stand. The list has filters, and Insights sums up who owes what and when it should come in.
 
 The green dot shows where to tap. **Play the story** taps through it for you in 90 seconds. **What if** opens the two hard moments: AI isn't sure, and the money doesn't come.
 

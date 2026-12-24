@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from '../app'
-import { REPLY } from '../data'
+import { LATER_DAY, REPLY, SET_UP, TODAY, longDate, shortDate } from '../data'
 import { rs, suggestedCollect } from '../rules'
-import { activity, dineshOwes, justPaid, nextUnsent, reduce, type State } from '../state'
+import { activity, dineshOwes, dineshPromised, justPaid, nextUnsent, reduce, type State } from '../state'
 import { STAGES, STEPS, backward, forward, stateAt, stepIndex, stepOf, words } from '../story'
 import { Icon } from '../ui/kit'
 import { Phone } from './Phone'
@@ -82,10 +82,10 @@ function Rail({ i, playing, setPlaying }: { i: number; playing: boolean; setPlay
       <ol className="steps">
         {STEPS.map((x, n) => x.stage !== step.stage ? null : (
           <li key={x.id} className={n === i ? 'now' : n < i ? 'past' : ''}>
-            <button type="button" onClick={() => go(x.id)} aria-current={x.id === now ? 'step' : undefined}><span className="no">{n + 1}</span><b>{n === i ? say.title : x.title}</b><Time>{n === i ? say.time : x.time}</Time></button>
+            <button type="button" onClick={() => go(x.id)} aria-current={x.id === now ? 'step' : undefined}><span className="no">{n + 1}</span><b>{n === i ? say.title : x.title}</b><Time dated={n === i}>{n === i ? say.time : x.time}</Time></button>
             {n === i && <div className="step-body" key={x.id + say.title}><h2 className="say">{say.say[1] ? <>{say.say[0]} <b>{say.say[1]}</b></> : <b>{say.say[0]}</b>}</h2><p>{say.note}</p>
               {guide && at >= 0 && now !== 'insights' && <p className="do">{doText(x.do, s)}</p>}<PlayDinesh />
-              <div className="because"><b>Why it matters</b><p>{say.why}</p></div></div>}
+              <div className="because"><b>Why it matters</b><p>{say.why}</p></div><DaysLine /></div>}
           </li>
         ))}
       </ol>
@@ -97,7 +97,19 @@ function Rail({ i, playing, setPlaying }: { i: number; playing: boolean; setPlay
     </section>
   )
 }
-const Time = ({ children }: { children: string }) => <time className={/^\d+:/.test(children) ? '' : 'word'}>{children}</time>
+/** The open step says the day as well, because the khata went in on an earlier one. */
+const Time = ({ children, dated }: { children: string; dated?: boolean }) => { const clock = /^\d+:/.test(children); return <time className={clock ? '' : 'word'}>{clock && dated && <span className="on-day">{shortDate(TODAY)}, </span>}{children}</time> }
+
+/** The few days the story touches, so a date on the phone always has a place. */
+function DaysLine() {
+  const { s } = useApp()
+  const p = dineshPromised(s) > 0 ? s.promise : null
+  const days = [{ d: '17 December', t: 'The khata goes in', on: s.screen === 'scan' }, { d: TODAY, t: 'Today, in this story', on: !['today', 'scan'].includes(s.screen) },
+    ...(p ? [{ d: p.date, t: `Dinesh promised ${rs(dineshPromised(s))}`, on: false }] : []), ...(p?.date === LATER_DAY ? [] : [{ d: LATER_DAY, t: 'Reminders to 8 smaller shops', on: false }])]
+    .sort((a, b) => dayNo(a.d) - dayNo(b.d))
+  return <div className="days-line" role="list" aria-label="Days in this story">{days.map((x) => <div role="listitem" key={x.d} className={x.on ? 'on' : ''} aria-current={x.on ? 'date' : undefined}><b>{shortDate(x.d)}</b><span>{x.t}</span></div>)}</div>
+}
+const dayNo = (d: string) => parseInt(d) + (d.includes('January') ? 31 : 0)
 
 function doText(t: string, s: State) {
   if (s.screen === 'list' && s.clock === '10:30' && s.nextSeen) return 'That is the story. Look around, or try a “What if”'
@@ -133,20 +145,22 @@ function PlayDinesh() {
 
 function Side() {
   const { s } = useApp()
-  const log = activity(s), o = dineshOwes(s)
+  const log = activity(s), o = dineshOwes(s), due = dineshPromised(s)
   const box = useRef<HTMLOListElement>(null)
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: 'smooth' }) }, [log.length, log[log.length - 1]?.text])
   return (
     <aside className="side" aria-label="Behind the screen">
       <h2>Who does the work</h2>
       <ol className="log" ref={box} tabIndex={0}>
-        {log.length ? log.map((x) => <li key={x.time + x.who + x.text} className={x.who === 'GetPaid' ? 'gp' : x.who === 'You' ? 'you' : ''}><time>{x.time}</time><div><b>{x.who}</b><p>{x.text}</p></div></li>)
+        {log.length ? log.map((x, i) => { const early = !x.time.includes(':'); return <Fragment key={x.time + x.who + x.text}>
+          {(i === 0 || early !== !log[i - 1].time.includes(':')) && <li className="log-day">{early ? SET_UP.long : longDate(TODAY)}</li>}
+          <li className={x.who === 'GetPaid' ? 'gp' : x.who === 'You' ? 'you' : ''}><time>{early ? '' : x.time}</time><div><b>{x.who}</b><p>{x.text}</p></div></li></Fragment> })
           : <li className="none">Nothing yet. The owner is still working from the khata.</li>}
       </ol>
       <div className="dues"><h2>What Dinesh owes</h2>
         <p className="dues-num">{rs(o.old + o.goods)}</p>
         <div className="dues-bar" role="img" aria-label={`Old bill ${rs(o.old)}, today’s goods ${rs(o.goods)}`}><i style={{ width: `${(o.old / 39000) * 100}%` }} /><i style={{ width: `${(o.goods / 39000) * 100}%` }} /><u /></div>
-        <p>{o.goods ? `${rs(o.old)} old bill and ${rs(o.goods)} of today’s goods. ` : `${rs(o.old)} old bill. `}Full credit would make it ₹39,000.</p>
+        <p>{o.goods ? `${rs(o.old)} old bill and ${rs(o.goods)} of today’s goods. ` : `${rs(o.old)} old bill. `}{due > 0 && s.promise ? `${due === o.old ? (o.goods ? 'The old bill is' : 'It is') : `${rs(due)} is`} promised for ${longDate(s.promise.date)}. ` : ''}Full credit would make it ₹39,000.</p>
       </div>
       <p className="sim">The khata photo, WhatsApp, calls, payment links and dispatch are simulated. The AI steps follow a script. Nothing leaves this page.</p>
     </aside>

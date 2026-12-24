@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useApp } from '../app'
-import { NEW_STAR, TODAY_SHOPS } from '../data'
+import { NEW_STAR, TODAY_SHOPS, shortDate } from '../data'
 import { makePlan, rs, suggestedCollect } from '../rules'
 import { at } from '../state'
 import { Icon, Sheet, Tap } from './kit'
@@ -25,12 +25,12 @@ function useInfo(kind: InfoKind): { looks: [string, string][]; how: ReactNode[];
     }
     case 'sort': return {
       looks: [['How late, and how much', '6 shops, ₹1,00,700'], ['What got them to pay before', 'Message or call'], ['Calls already made', 'Shiv Shakti, 2']],
-      how: [<><b>Send a reminder</b> if a message is worth trying first.</>, <><b>Call them</b> if they paid after a call before.</>, <><b>Decide</b> if two calls brought no payment. More reminders won’t help.</>, <>Eight smaller dues wait for Saturday, so you chase only six today.</>],
+      how: [<><b>Send a reminder</b> if a message is worth trying first.</>, <><b>Call them</b> if they paid after a call before.</>, <><b>Decide</b> if two calls brought no payment. More reminders won’t help.</>, <>Eight smaller dues wait for Saturday, 16 January, so you chase only six today.</>],
       you: 'You choose who to message or call. No reminder goes out until you send it.',
       later: 'which way of asking works for each shop',
     }
     case 'lesson': return {
-      looks: [['Message on Saturday', 'No reply'], [`Message at ${s.sentAt.ns ?? at(s, 'sent')}`, 'A reply, no date'], [`Call at ${at(s, 'called')}`, s.promise ? `${rs(s.promise.amount)} on ${s.promise.day}` : 'No date']],
+      looks: [['Message on Sat, 9 Jan', 'No reply'], [`Message at ${s.sentAt.ns ?? at(s, 'sent')}`, 'A reply, no date'], [`Call at ${at(s, 'called')}`, s.promise ? `${rs(s.promise.amount)} on ${shortDate(s.promise.date)}` : 'No date']],
       how: [<>It compares what each way of asking brought from this shop.</>, <>Two messages got no date and one call did, so it suggests a call first next time.</>, <>Three tries are thin proof. If a message works later, the suggestion changes.</>],
       you: 'Change it or forget it. It only changes where the shop sits on your list.',
       later: 'when a call is worth your time and when a message is enough',
@@ -57,7 +57,7 @@ function useInfo(kind: InfoKind): { looks: [string, string][]; how: ReactNode[];
     case 'order': {
       const c = suggestedCollect(s.promiseSaved), p = makePlan(c)
       return {
-        looks: [['Old bill, still unpaid', `${rs(NEW_STAR.owes)}, 7 days late`], ['Days to pay the last four bills', NEW_STAR.billDays.join(', ')], ['His promise', s.promiseSaved && s.promise ? `${rs(s.promise.amount)} on ${s.promise.day}` : 'None'], ['New order', rs(NEW_STAR.order)], ['Usual order', rs(NEW_STAR.usualOrder)]],
+        looks: [['Old bill, still unpaid', `${rs(NEW_STAR.owes)}, 7 days late`], ['Days to pay the last four bills', NEW_STAR.billDays.join(', ')], ['His promise', s.promiseSaved && s.promise ? `${rs(s.promise.amount)} on ${shortDate(s.promise.date)}` : 'None'], ['New order', rs(NEW_STAR.order)], ['Usual order', rs(NEW_STAR.usualOrder)]],
         head: 'When a shop orders again before paying',
         how: [<><b>Set a lower ceiling.</b> His {rs(NEW_STAR.creditLimit)} credit limit would let everything go. He is paying later each time, so this plan stops at {rs(NEW_STAR.safeToOwe)}.</>,
           s.promiseSaved ? <><b>Use what he said.</b> He gave a date, so it asks for half of the old bill now, {rs(c)}. With no date, it would ask for all of it.</> : <><b>Use what he said.</b> He gave no date, so it asks for all of the old bill first, {rs(c)}. With a date, it would ask for half.</>,
