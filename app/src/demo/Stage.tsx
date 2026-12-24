@@ -132,7 +132,7 @@ function doText(t: string, s: State) {
   return t
 }
 
-/** The evaluator plays the shop. */
+/** The viewer plays the shop. */
 function PlayDinesh() {
   const { s, d } = useApp()
   if (s.screen === 'offer' && (s.offer === 'sent' || s.offer === 'read')) return (

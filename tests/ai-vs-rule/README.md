@@ -18,8 +18,8 @@ All figures are per 100 rupees ordered, averaged over 40 runs. The model beat ev
 
 **What it tells us**
 1. Most of the gain comes from splitting the order, not from AI. Splitting by a rule adds 15.0 points over the same rule that blocks. The model adds a further 4.1.
-2. So the honest claim is: the split is the product, and AI makes the split better. Do not claim AI does it all.
-3. "Shipped and paid on time" cannot be the only metric. Shipping everything scores almost the same as the model on it, with over 20 times the bad debt. It needs a bad-debt limit beside it.
+2. So splitting the order does most of the work, and AI adds a little on top.
+3. Goods paid on time are not enough as a measure. Shipping everything scores almost the same as the model on it, with over 20 times the bad debt. So I also count bad debt.
 
 **Assumptions that matter:** 6% gross margin, 21-day credit, 7 days' grace, some good shops walk away when asked for a lot upfront. None is measured.
 
@@ -77,7 +77,7 @@ Share of all dues collected within four days:
 
 ## Fourth test: message everyone, then call only a few
 
-23 Dec 2026, about 2:15 PM IST. Run: `python3 sim_calls.py 100`. I had asked to keep AI choosing whom to call, because it may help other merchants. The third test did not cover that case fairly: messages are cheap, calls are not. So here all 80 shops get a message, about 36 still owe, and the owner calls 8 of them.
+23 Dec 2026, about 2:15 PM IST. Run: `python3 sim_calls.py 100`. The third test did not cover choosing whom to call fairly: messages are cheap, calls are not. So here all 80 shops get a message, about 36 still owe, and the owner calls 8 of them.
 
 Average rupees collected per call, by how much a shop's own habits matter:
 

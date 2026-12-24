@@ -14,13 +14,13 @@ From the brief to the last file took about 37 hours. I worked through the produc
 
 | Stage | Question | Tools and models | Time and output |
 |---|---|---|---|
-| 1. Discover | What hurts merchants, and what does Razorpay already do about it? | Claude Opus 5.6 with web search | 16 merchant pains ranked by evidence. 42 rival features checked against Razorpay's public pages in 29 minutes, six kept |
+| 1. Discover | What hurts merchants, and what does Razorpay already do about it? | WhatsApp chat with a medicine distributor I know, Claude Opus 5.6 with web search | 16 merchant pains ranked by evidence. 42 rival features checked against Razorpay's public pages in 29 minutes, six kept |
 | 2. Define | Which one job, for whom, and does it need AI? | Claude Opus 5.6, Python, scikit-learn | Late dues, for a grocery wholesaler. Five simulations on made-up shops. Two ideas dropped before any design |
 | 3. Ideate | What would help the owner most in one morning? | Miro, Claude Opus 5.6 | My ideas on a Miro board, then seven must-haves and three for later |
 | 4. Design | How does that morning run, tap by tap? | Claude Docs, Whimsical, Claude's design canvas, ChatGPT image generation | 28 minutes for a PRD, the steps of four user flows and 15 wireframes. Flow diagrams in Whimsical. 13 final screens in ChatGPT |
 | 5. Build | Does it work as an app? | Claude Code with Opus 5.6, React, TypeScript | 15 minutes for the first prototype, about two hours for the final one, then five rounds of changes |
 | 6. Test | Where does it break? | Vitest, Playwright, a friend, three more people, fresh Claude threads | 27 tests, 365 checks by clicking, and 40 replies read by AI after I had labelled them |
-| 7. Launch plan | Would it pay, and what would prove it? | Claude Opus 5.6, GitHub, Vercel | One success metric, two prices to test, a five-year model with a stress test, and a 12-week pilot with a go or stop rule |
+| 7. Launch plan | Would it pay, and what would prove it? | Claude Opus 5.6, Python, GitHub, Vercel | One success metric, two prices to test, [a five-year model as an Excel workbook](https://github.com/prk-akshat/getpaid/tree/main/business-model) with a stress test, and a 12-week pilot with a go or stop rule |
 
 Colours, sizes and icons in the app follow Blade, Razorpay's open source design system. One numbers sheet feeds the note, deck, video and this log.
 
@@ -107,6 +107,7 @@ Smaller mistakes were caught on the way. The last six came from four fresh threa
 | Stage | AI | Me |
 |---|---|---|
 | 1. Discover | Asked me to pick a track first | Set the order: Razorpay's products, then merchant pain, then the track, then the problem |
+| 1. Discover | Ranked merchant pains from public pages | Asked a medicine distributor I know what they need from an app. Following up on udhaar came first. Short of cash, they delay their supplier or go a little tight on credit |
 | 2. Define | Recommended a deal before each refund | Turned it down, and chose shop credit |
 | 2. Define | Offered three levels of freedom for the agent | Chose one plan for each order, approved by the owner. The agent acts only inside it |
 | 3. Ideate | Planned for a single order. After I widened it, ranked my ideas with rivals' features | Put my ideas on a Miro board, and widened the job to the owner's whole morning, on the phone, without switching apps |
@@ -117,7 +118,7 @@ Smaller mistakes were caught on the way. The last six came from four fresh threa
 | 6. Test | Had passed every path in its own checks | Had three more people try it, untimed. One is from a wholesale shop. They asked for filters, a fuller Insights page and plainer dates. The app now has all three |
 | 6. Test | Wrote 40 replies, a keyword rule and the pass mark | Labelled all 40 before AI read them |
 | 7. Launch plan | Made an 18-slide deck | Cut it to six slides, with only what the brief asks for |
-| 7. Launch plan | Had sized grocery only. Then sized all wholesale firms and tried to break the model | Asked for a bigger market, and for what the payment record could become. That made it eight slides |
+| 7. Launch plan | Had sized grocery only. Then sized all wholesale firms, built the model in Python and Excel, and tried to break it | Asked for a bigger market, for what the payment record could become, and for the working in a sheet anyone can open. That made it eight slides |
 | 7. Launch plan | Wrote the note around the form's questions | Set the sections it must cover: market opportunity, persona, whitespace, why mobile, scope, what next |
 
 ## 5. Known limitations, risks and verification
@@ -147,10 +148,10 @@ At 11:26 PM on 23 December I labelled 40 made-up Hinglish replies. At 9:20 the n
 ### Limits
 
 - Every shop, amount and reply is invented. The khata photo is drawn by a script, and the messages, calls and payments are simulated.
-- The evidence on wholesalers comes from one market in Shillong: 141 wholesalers, and an earlier survey there.
+- The detailed evidence comes from one market in Shillong: 141 wholesalers, and an earlier survey there. Beside it are a press quote, one India-wide survey and one chat with a medicine distributor, who is not a grocer.
 - Rivals were checked on public pages, not by using their products.
 - Three testers are too few, and nobody has used GetPaid on their own dues yet.
-- The business case rests on my guesses: ₹48,000 a month from each shop, 10, 30 or 60% of late money paid by link, and 0.5% of a bill from a lender. The five-year figures are a model, not a forecast.
+- The business case rests on my guesses: ₹48,000 a month from each shop, 10, 30 or 60% of late money paid by link, and 0.5% of a bill from a lender. The five-year figures are a model, not a forecast. The workbook marks every input as a source or my guess.
 - At a 4% margin, AI's plan and the rule's plan earn almost the same in my simulation: ₹2.74 and ₹2.71 for every ₹100 ordered. So a rule does the sums.
 - Asking for half instead of all is a belief. The pilot would compare the two.
 
@@ -159,6 +160,7 @@ At 11:26 PM on 23 December I labelled 40 made-up Hinglish replies. At 9:20 the n
 | AI misreads a reply | Shows the shop's own words beside its reading. When unsure, it asks and saves nothing |
 | A message hurts the relationship | The owner sends every first message and can stop any shop. A reply pauses reminders |
 | AI gets the money wrong | It never does the sums. Rules do, and the owner approves |
+| WhatsApp's policy bars debt collection | It doesn't say whether a seller reminding its own customers counts. That needs a legal check before launch |
 | Shops don't want to be scored | A score stays private to one wholesaler. Using it for credit needs the shop's yes and a licensed lender, and sharing it needs a lawyer |
 
 ### How it was checked
@@ -166,4 +168,4 @@ At 11:26 PM on 23 December I labelled 40 made-up Hinglish replies. At 9:20 the n
 - The app has 27 tests on its rules and paths, and 365 checks made with real clicks in Chrome, at laptop and phone sizes. One test walks 4,000 random paths and checks that the clock never runs backwards. An earlier version passed its 243 checks, and a fresh thread still broke the story in two places. Both now have their own checks.
 - Three fresh threads scored the finished files against the brief's five pillars. Their findings were fixed weakest first. A fourth looked only for mistakes and found seven: a festival date, a sample size, a figure worded two ways, and four "what if" moments in the app. All are fixed.
 - A second thread compared the wireframes with the PRD and Razorpay's docs, and made nine corrections.
-- The study and Razorpay's IPO filing were opened again to check every figure taken from them. The distributor quotes and the India-wide survey figure in the deck were read on the pages they came from.
+- The study and Razorpay's IPO filing were opened again to check every figure taken from them. The press quote and the India-wide survey figure in the deck were read on the pages they came from. The workbook's figures were checked against the same model in code.

@@ -29,6 +29,7 @@ The green dot shows where to tap. **Play the story** taps through it for you in 
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | What AI does, what rules do, what the owner approves |
 | `index.html` | The prototype in one file. It also works offline |
 | [`app/`](app) | Its source, in React and TypeScript, with tests |
+| [`business-model/`](business-model) | The five-year model in Excel, with live formulas, every input marked as a source or my guess, and what happens if I am wrong |
 | [`tests/ai-vs-rule/`](tests/ai-vs-rule) | Five simulations of AI against simple rules, on made-up shops |
 | [`tests/reply-reading/`](tests/reply-reading) | 40 made-up replies, my labels, AI's first answers and a keyword rule. AI read 33 right, one short of the pass mark |
 
