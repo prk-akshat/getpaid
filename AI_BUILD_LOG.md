@@ -10,7 +10,7 @@ AI wrote all the code and the first draft of every document. I chose the problem
 
 ## 1. AI tools and models used, stage by stage
 
-From the brief to the last file took about 37 hours. I worked through the product development life cycle (PDLC), stage by stage, and each stage had a question to answer. When AI skipped ahead, I sent it back (section 3). Testing sent me back to design three times: a friend got lost on the home page, an evaluator thread asked how old dues get into the app, and three more people asked for filters, a fuller Insights page and plainer dates. It also wasn't clear that the same Dinesh was ordering again, so the order screen now opens with his morning in order.
+From the brief to the last file took about 37 hours. I worked through the product development life cycle (PDLC), stage by stage, and each stage had a question to answer. When AI skipped ahead, I sent it back (section 3). Testing sent me back to design three times: a friend got lost on the home page, an evaluator thread asked how old dues get into the app, and three more people, one of them from a wholesale business, asked for filters, a fuller Insights page and plainer dates. It also wasn't clear that the same Dinesh was ordering again, so the order screen now opens with his morning in order.
 
 | Stage | Question | Tools and models | Time and output |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Smaller mistakes were caught on the way. The last six came from four fresh threa
 | 4. Design | Wanted to open on the new order | Opened on the hard part: "Dinesh owes you ₹12,000. How do you ask?" |
 | 4. Design | Drew the wireframes, wrote the prompts | Made the final screens in ChatGPT |
 | 6. Test | Had only tested the app itself | Showed it to a friend, who got lost on the home page. That led to the rework |
-| 6. Test | Had passed every path in its own checks | Had three more people try it, untimed. They asked for filters, a fuller Insights page and plainer dates. The app now has all three |
+| 6. Test | Had passed every path in its own checks | Had three more people try it, untimed. One is from a wholesale business. They asked for filters, a fuller Insights page and plainer dates. The app now has all three |
 | 6. Test | Wrote 40 replies, a keyword rule and the pass mark | Labelled all 40 before AI read them |
 | 7. Launch plan | Made an 18-slide deck | Cut it to six slides, with only what the brief asks for |
 | 7. Launch plan | Had sized grocery only. Then sized all wholesale firms and tried to break the model | Asked for a bigger market, and for what the payment record could become. That made it eight slides |
@@ -149,7 +149,7 @@ At 11:26 PM on 23 December I labelled 40 made-up Hinglish replies. At 9:20 the n
 - Every shop, amount and reply is invented. The khata photo is drawn by a script, and the messages, calls and payments are simulated.
 - The evidence on wholesalers comes from one market in Shillong: 141 wholesalers, and an earlier survey there.
 - Rivals were checked on public pages, not by using their products.
-- No wholesaler has tried the prototype yet.
+- Only one tester is from a wholesale business, and nobody has used GetPaid on their own dues yet.
 - The business case rests on my guesses: ₹48,000 a month from each shop, 10, 30 or 60% of late money paid by link, and 0.5% of a bill from a lender. The five-year figures are a model, not a forecast.
 - At a 4% margin, AI's plan and the rule's plan earn almost the same in my simulation: ₹2.74 and ₹2.71 for every ₹100 ordered. So a rule does the sums.
 - Asking for half instead of all is a belief. The pilot would compare the two.
